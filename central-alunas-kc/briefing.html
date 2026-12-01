@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seu Kit de Vendas · Karine Cybelle</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14110D">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110D; --card:#1C1813; --card2:#231E17; --ln:#3A3126; --ink:#F6EFE3; --mut:#B5A893;
+  --gold:#D4AF6A; --gold2:#F0D49A; --goldS:rgba(212,175,106,.14); --bad:#F07A6A; --ok:#7BD39A;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(1200px 500px at 50% -200px,rgba(212,175,106,.18),transparent 70%),var(--bg)}
+.wrap{max-width:620px;margin:0 auto;padding:20px 18px calc(110px + env(safe-area-inset-bottom))}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}
+.marca{font:600 13px/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.passo-n{font-size:13px;color:var(--mut)}
+.barra{height:4px;background:var(--ln);border-radius:4px;overflow:hidden;margin-bottom:26px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s}
+h1{font:600 34px/1.12 "Cormorant Garamond",Georgia,serif;margin:0 0 10px;letter-spacing:-.01em}
+h2{font:600 28px/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+.campo{margin:0 0 22px}
+.campo>label,.rot{display:block;font-weight:600;margin-bottom:8px}
+.dica{display:block;font-size:13.5px;color:var(--mut);font-weight:400;margin-top:-4px;margin-bottom:10px}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],textarea,select{
+  width:100%;background:var(--card);border:1px solid var(--ln);color:var(--ink);border-radius:12px;padding:13px 14px;font:inherit;outline:none;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:96px;resize:vertical}
+.dinheiro{position:relative}
+.dinheiro span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.dinheiro input{padding-left:42px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 15px;font:inherit;font-size:15px;cursor:pointer;transition:.15s}
+.chip[aria-pressed=true]{border-color:var(--gold);background:var(--goldS);color:var(--gold2)}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cores{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cor{width:58px;height:58px;border-radius:14px;border:1px solid var(--ln);padding:0;overflow:hidden;background:none;cursor:pointer}
+.cor input{width:80px;height:80px;margin:-10px;border:0;cursor:pointer;background:none}
+.upl{border:1.5px dashed var(--ln);border-radius:var(--r);padding:18px;text-align:center;background:var(--card);cursor:pointer;display:block}
+.upl:hover{border-color:var(--gold)}
+.upl b{color:var(--gold2)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:12px}
+.th{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--card2);border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:15px;line-height:1}
+.th .car{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:var(--gold2)}
+.serv{display:grid;grid-template-columns:1fr 112px 92px 34px;gap:8px;margin-bottom:8px;align-items:center}
+.serv input{padding:11px 10px}
+.serv .x{border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer}
+.serv-cab{display:grid;grid-template-columns:1fr 112px 92px 34px;gap:8px;font-size:12px;color:var(--mut);margin-bottom:6px}
+.link{background:none;border:0;color:var(--gold);font:inherit;font-weight:600;cursor:pointer;padding:6px 0}
+.caixa{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:18px;margin-bottom:18px}
+.caixa.ouro{border-color:rgba(212,175,106,.45);background:linear-gradient(180deg,rgba(212,175,106,.10),transparent),var(--card)}
+.lista{margin:0;padding-left:20px}
+.lista li{margin:6px 0}
+.erro{color:var(--bad);font-size:14px;margin-top:6px}
+.campo.invalido input,.campo.invalido textarea,.campo.invalido .chips,.campo.invalido .upl{border-color:var(--bad)}
+.campo.invalido .chips{border:1px solid var(--bad);border-radius:14px;padding:6px}
+.rodape{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent,var(--bg) 35%);padding:26px 18px calc(16px + env(safe-area-inset-bottom))}
+.rodape .in{max-width:620px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;border:0;border-radius:14px;padding:16px 18px;font:600 16px Inter;cursor:pointer}
+.btn.pri{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1B150C}
+.btn.sec{flex:0 0 auto;background:var(--card);color:var(--ink);border:1px solid var(--ln)}
+.btn[disabled]{opacity:.55;cursor:default}
+.rev dt{color:var(--mut);font-size:13px;margin-top:10px}
+.rev dd{margin:2px 0 0}
+.rev h3{font:600 20px "Cormorant Garamond",serif;color:var(--gold2);margin:18px 0 4px}
+.fim{text-align:center;padding-top:30px}
+.fim .selo{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:var(--goldS);border:1px solid rgba(212,175,106,.5)}
+.aviso{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
+@media (max-width:420px){.serv,.serv-cab{grid-template-columns:1fr 96px 74px 28px}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo"><span class="marca">Karine Cybelle</span><span class="passo-n" id="passo-n"></span></div>
+  <div class="barra"><i id="barra"></i></div>
+  <main id="tela" aria-live="polite"></main>
+</div>
+<div class="rodape" id="rodape"><div class="in">
+  <button class="btn sec" id="voltar" type="button">Voltar</button>
+  <button class="btn pri" id="avancar" type="button">Começar</button>
+</div></div>
+
+<script>
+{
+// ====== CONFIGURAÇÃO ======
+const NOME_PRODUTO = 'Seu Kit de Vendas';            // troque aqui quando o upsell tiver nome
+const PRAZO_DIAS = 7;
+const API = 'https://pqmqdelhadkacsiryfeh.supabase.co/functions/v1/briefing';
+const CHAVE = 'kc_briefing_v1';
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...filhos) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const f of filhos.flat()) if (f != null) e.append(f);
+  return e;
+};
+const guardar = {
+  ler() { try { return JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch { return null; } },
+  salvar(v) { try { localStorage.setItem(CHAVE, JSON.stringify(v)); } catch {} },
+  limpar() { try { localStorage.removeItem(CHAVE); } catch {} },
+};
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() :
+  'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
+
+const SIMNAO = [['sim', 'Sim'], ['nao', 'Não']];
+const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'].map((m) => [m.toLowerCase(), m]);
+
+// ====== PASSOS ======
+// tipos: texto, email, tel, numero, dinheiro, area, um (escolha única), varios, cores, upload, servicos, data
+const PASSOS = [
+  { id: 'dados', titulo: 'Vamos começar por você', sub: 'É por aqui que a equipe vai falar com você sobre a entrega.', grupo: 'r', campos: [
+    { k: 'nome', t: 'texto', rot: 'Seu nome completo', req: 1 },
+    { k: 'email', t: 'email', rot: 'E-mail usado na compra', dica: 'Use o mesmo e-mail da compra, assim a gente localiza seu pedido.', req: 1 },
+    { k: 'whatsapp', t: 'tel', rot: 'Seu WhatsApp com DDD', ph: '(88) 99999-9999', req: 1 },
+  ]},
+  { id: 'filtro', titulo: 'Antes de tudo, 4 perguntas rápidas', sub: 'Elas mostram se o kit já vai funcionar para o seu momento. Responda com sinceridade.', grupo: 'f', campos: [
+    { k: 'atende_gold', t: 'um', rot: 'Você já atende clientes com o Banho Gold?', req: 1, op: [['sim', 'Sim, já atendo'], ['30dias', 'Vou começar nos próximos 30 dias'], ['nao', 'Ainda não e sem previsão']] },
+    { k: 'tem_espaco', t: 'um', rot: 'Você tem um espaço fixo para atender?', dica: 'Sala, spa, studio, home spa… vale o que for seu ou alugado.', req: 1, op: SIMNAO },
+    { k: 'tem_canais', t: 'um', rot: 'Você tem Instagram profissional e WhatsApp para atender clientes?', req: 1, op: SIMNAO },
+    { k: 'maior_preco', t: 'dinheiro', rot: 'Qual é o valor do seu serviço mais caro hoje?', dica: 'Só o número. Ex.: 180', req: 1 },
+  ]},
+  { id: 'marca', titulo: 'A sua marca', sub: 'Tudo que for criado vai sair com a sua cara: nome, logo e cores.', grupo: 'r', campos: [
+    { k: 'nome_espaco', t: 'texto', rot: 'Nome do seu espaço', req: 1 },
+    { k: 'instagram', t: 'texto', rot: '@ do Instagram profissional', ph: '@seuespaco', req: 1 },
+    { k: 'cidade', t: 'texto', rot: 'Cidade / UF', ph: 'Quixadá / CE', req: 1 },
+    { k: 'bairro', t: 'texto', rot: 'Bairro' },
+    { k: 'logo', t: 'upload', tipo: 'logo', max: 2, rot: 'Sua logo', dica: 'PNG com fundo transparente é o ideal. Se não tiver logo, deixe em branco que a gente monta uma versão com o nome.' },
+    { k: 'cores', t: 'cores', rot: 'Cores da sua marca', dica: 'Toque nos quadrados para escolher até 3 cores.' },
+    { k: 'estilo', t: 'um', rot: 'Como você quer que a sua marca seja vista?', req: 1, op: [['luxo', 'Sofisticada / luxo'], ['natural', 'Acolhedora / natural'], ['clean', 'Moderna / clean'], ['divertida', 'Leve / divertida']] },
+    { k: 'fotos', t: 'upload', tipo: 'foto', max: 10, rot: 'Fotos suas e do seu espaço', dica: 'De 3 a 10 fotos: você atendendo, a sala, a bandeja do Banho Gold, detalhes. Quanto mais bonitas, melhores os posts.', min: 3 },
+  ]},
+  { id: 'servicos', titulo: 'Seus serviços e preços', sub: 'É com isso que a gente monta os 3 combos. Coloque o preço que você cobra hoje.', grupo: 'r', campos: [
+    { k: 'servicos', t: 'servicos', rot: 'Serviços que você oferece', dica: 'Nome, preço e duração em minutos. Inclua o Banho Gold.', req: 1 },
+    { k: 'mais_vendido', t: 'texto', rot: 'Qual serviço você MAIS vende hoje?', req: 1 },
+    { k: 'quer_vender', t: 'texto', rot: 'E qual você MAIS QUER vender?', req: 1 },
+    { k: 'clientes_dia', t: 'um', rot: 'Quantas clientes você consegue atender por dia?', req: 1, op: [['1-3', '1 a 3'], ['4-6', '4 a 6'], ['7-10', '7 a 10'], ['10+', 'Mais de 10']] },
+    { k: 'vende_produtos', t: 'area', rot: 'Você vende algum produto junto? Quais?', dica: 'Home care, kits, velas, óleos, sais… Se não vende, escreva "não".' },
+  ]},
+  { id: 'cliente', titulo: 'A sua cliente', sub: 'Para a mensagem falar direto com quem compra de você.', grupo: 'r', campos: [
+    { k: 'idade_cliente', t: 'varios', rot: 'Idade da maioria das suas clientes', req: 1, op: [['18-25', '18 a 25'], ['26-35', '26 a 35'], ['36-45', '36 a 45'], ['46-60', '46 a 60'], ['60+', '60+']] },
+    { k: 'perfil_cliente', t: 'area', rot: 'Descreva a sua cliente principal', dica: 'Ex.: mãe, trabalha fora, vive cansada, gosta de se cuidar mas acha que não tem tempo.', req: 1 },
+    { k: 'motivos', t: 'varios', rot: 'Por que ela te procura?', req: 1, op: [['relaxar', 'Relaxar / tirar o estresse'], ['autoestima', 'Autoestima'], ['presente', 'Para presentear alguém'], ['ocasiao', 'Ocasião especial (noiva, aniversário…)'], ['saude', 'Bem-estar / saúde'], ['dor', 'Dores e tensão']] },
+    { k: 'objecao', t: 'varios', rot: 'O que você mais escuta quando a cliente não fecha?', req: 1, op: [['preco', '"Tá caro"'], ['tempo', '"Não tenho tempo"'], ['pensar', '"Vou pensar"'], ['marido', '"Vou ver com meu marido"'], ['depois', '"Depois eu marco"'], ['sumiu', 'Ela some / visualiza e não responde']] },
+  ]},
+  { id: 'presente', titulo: 'Estrutura de presente', sub: 'Para montar o cartão virtual, o cartão físico e a caixa-presente.', grupo: 'r', campos: [
+    { k: 'grafica', t: 'um', rot: 'Tem gráfica ou papelaria perto para imprimir o cartão físico?', req: 1, op: SIMNAO },
+    { k: 'orcamento_caixa', t: 'um', rot: 'Quanto você pode investir em cada caixa-presente (embalagem + mimos)?', req: 1, op: [['ate30', 'Até R$ 30'], ['30-60', 'R$ 30 a R$ 60'], ['60+', 'Mais de R$ 60']] },
+    { k: 'entrega_presente', t: 'um', rot: 'Como o presente chega em quem comprou?', req: 1, op: [['retira', 'Retira no meu espaço'], ['entrego', 'Eu entrego'], ['ambos', 'Os dois']] },
+    { k: 'validade', t: 'um', rot: 'Validade do vale-presente', req: 1, op: [['60', '60 dias'], ['90', '90 dias'], ['180', '6 meses']] },
+  ]},
+  { id: 'whats', titulo: 'Vendas no WhatsApp', sub: 'Para as sequências de mensagens saírem prontas para copiar e colar.', grupo: 'r', campos: [
+    { k: 'whats_business', t: 'um', rot: 'Você usa o WhatsApp Business?', req: 1, op: SIMNAO },
+    { k: 'base_clientes', t: 'um', rot: 'Mais ou menos quantas clientes você tem salvas no celular?', req: 1, op: [['ate100', 'Até 100'], ['100-500', '100 a 500'], ['500+', 'Mais de 500']] },
+    { k: 'pagamentos', t: 'varios', rot: 'Formas de pagamento que você aceita', req: 1, op: [['pix', 'Pix'], ['credito', 'Cartão de crédito'], ['debito', 'Cartão de débito'], ['dinheiro', 'Dinheiro'], ['link', 'Link de pagamento']] },
+    { k: 'parcelas', t: 'um', rot: 'Parcela no cartão em até quantas vezes?', op: [['1', 'Não parcelo'], ['2', '2x'], ['3', '3x'], ['4-6', '4 a 6x'], ['7+', '7x ou mais']] },
+    { k: 'tom', t: 'um', rot: 'Como você fala com as suas clientes?', req: 1, op: [['formal', 'Mais formal'], ['proxima', 'Próxima, com emoji'], ['informal', 'Bem informal, de amiga']] },
+  ]},
+  { id: 'calendario', titulo: 'Seu calendário de campanhas', sub: 'Para montar as campanhas do ano inteiro no ritmo do seu espaço.', grupo: 'r', campos: [
+    { k: 'dias_atende', t: 'varios', rot: 'Dias em que você atende', req: 1, op: [['seg', 'Seg'], ['ter', 'Ter'], ['qua', 'Qua'], ['qui', 'Qui'], ['sex', 'Sex'], ['sab', 'Sáb'], ['dom', 'Dom']] },
+    { k: 'meses_fortes', t: 'varios', rot: 'Meses em que você MAIS vende', op: MESES },
+    { k: 'meses_fracos', t: 'varios', rot: 'Meses mais fracos (que precisam de campanha)', op: MESES },
+    { k: 'aniversario_espaco', t: 'data', rot: 'Data de inauguração do seu espaço', dica: 'Vira campanha de aniversário. Se não lembrar, deixe em branco.' },
+    { k: 'datas_cidade', t: 'area', rot: 'Datas fortes da sua cidade', dica: 'Festa da padroeira, aniversário da cidade, eventos, vaquejada, São João…' },
+    { k: 'campanhas_feitas', t: 'area', rot: 'Já fez alguma campanha que funcionou bem? Conte qual.' },
+  ]},
+];
+
+// ====== ESTADO ======
+const salvo = guardar.ler();
+const st = salvo && salvo.sessao && !salvo.enviado ? salvo : { sessao: uuid(), passo: -1, r: {}, f: {}, arquivos: [] };
+if (!Array.isArray(st.arquivos)) st.arquivos = [];
+let enviando = false;
+let uploadsAtivos = 0;
+const persistir = () => guardar.salvar(st);
+const valor = (p, k) => (p.grupo === 'f' ? st.f : st.r)[k];
+const definir = (p, k, v) => { (p.grupo === 'f' ? st.f : st.r)[k] = v; persistir(); };
+
+// ====== RENDER ======
+const tela = $('tela');
+function render() {
+  tela.replaceChildren();
+  const total = PASSOS.length;
+  $('voltar').hidden = st.passo <= 0 || st.passo === 'fim' || st.passo === 'barrada';
+  $('rodape').hidden = st.passo === 'fim' || st.passo === 'barrada';
+  if (st.passo === -1) return capa();
+  if (st.passo === 'revisao') return revisao();
+  if (st.passo === 'fim') return fim();
+  if (st.passo === 'barrada') return barrada();
+  const p = PASSOS[st.passo];
+  $('passo-n').textContent = `Etapa ${st.passo + 1} de ${total}`;
+  $('barra').style.width = `${((st.passo + 1) / (total + 1)) * 100}%`;
+  $('avancar').textContent = st.passo === 1 ? 'Ver se meu kit está liberado' : 'Continuar';
+  tela.append(el('h2', { text: p.titulo }), el('p', { class: 'sub', text: p.sub }));
+  for (const c of p.campos) tela.append(campo(p, c));
+  window.scrollTo({ top: 0 });
+}
+
+function capa() {
+  $('passo-n').textContent = '';
+  $('barra').style.width = '0';
+  $('avancar').textContent = salvo && salvo.passo > 0 ? 'Continuar de onde parei' : 'Começar';
+  tela.append(
+    el('h1', { text: `${NOME_PRODUTO}: a gente faz por você` }),
+    el('p', { class: 'sub', text: `Preencha este formulário uma vez (leva uns 10 minutos). Com as suas respostas, a equipe da Karine monta tudo com a sua marca e entrega em até ${PRAZO_DIAS} dias.` }),
+    el('div', { class: 'caixa ouro' },
+      el('div', { class: 'rot', text: 'O que você vai receber' }),
+      el('ul', { class: 'lista' },
+        el('li', { text: '3 combos de serviços com preço pronto (R$ 300 a R$ 1.000)' }),
+        el('li', { text: 'Cartão-presente virtual, cartão físico e caixa-presente' }),
+        el('li', { text: 'Sequências de mensagens de WhatsApp para vender' }),
+        el('li', { text: 'Calendário de campanhas do ano' }),
+        el('li', { text: 'Posts prontos com a sua marca' }),
+      )),
+    el('div', { class: 'caixa' },
+      el('div', { class: 'rot', text: 'Tenha em mãos' }),
+      el('ul', { class: 'lista' },
+        el('li', { text: 'Sua logo (se tiver)' }),
+        el('li', { text: 'De 3 a 10 fotos suas e do seu espaço' }),
+        el('li', { text: 'A lista dos seus serviços com preço' }),
+      )),
+    el('p', { class: 'aviso', text: 'Suas respostas ficam salvas neste aparelho enquanto você preenche.' }),
+  );
+}
+
+function campo(p, c) {
+  const box = el('div', { class: 'campo', 'data-k': c.k });
+  const id = 'c_' + c.k;
+  box.append(el('label', { for: id, text: c.rot + (c.req || c.min ? '' : ' (opcional)') }));
+  if (c.dica) box.append(el('span', { class: 'dica', text: c.dica }));
+  const v = valor(p, c.k);
+  const limparErro = () => { box.classList.remove('invalido'); box.querySelector('.erro')?.remove(); };
+
+  if (['texto', 'email', 'tel', 'numero', 'data'].includes(c.t)) {
+    const tipo = { texto: 'text', email: 'email', tel: 'tel', numero: 'number', data: 'date' }[c.t];
+    const i = el('input', { id, type: tipo, autocomplete: c.k === 'nome' ? 'name' : c.k === 'email' ? 'email' : c.k === 'whatsapp' ? 'tel' : 'off' });
+    if (c.ph) i.placeholder = c.ph;
+    i.value = v ?? '';
+    i.addEventListener('input', () => { definir(p, c.k, i.value); limparErro(); });
+    box.append(i);
+  } else if (c.t === 'dinheiro') {
+    const i = el('input', { id, type: 'number', inputmode: 'decimal', min: '0', step: '1' });
+    i.value = v ?? '';
+    i.addEventListener('input', () => { definir(p, c.k, i.value === '' ? '' : Number(i.value)); limparErro(); });
+    box.append(el('div', { class: 'dinheiro' }, el('span', { text: 'R$' }), i));
+  } else if (c.t === 'area') {
+    const i = el('textarea', { id });
+    i.value = v ?? '';
+    i.addEventListener('input', () => { definir(p, c.k, i.value); limparErro(); });
+    box.append(i);
+  } else if (c.t === 'um' || c.t === 'varios') {
+    const g = el('div', { class: 'chips', role: c.t === 'um' ? 'radiogroup' : 'group', id });
+    for (const [val, txt] of c.op) {
+      const marcado = c.t === 'um' ? v === val : Array.isArray(v) && v.includes(val);
+      const b = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(marcado), text: txt });
+      b.addEventListener('click', () => {
+        if (c.t === 'um') { definir(p, c.k, val); g.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }
+        else {
+          const atual = new Set(Array.isArray(valor(p, c.k)) ? valor(p, c.k) : []);
+          atual.has(val) ? atual.delete(val) : atual.add(val);
+          definir(p, c.k, [...atual]); b.setAttribute('aria-pressed', String(atual.has(val)));
+        }
+        limparErro();
+      });
+      g.append(b);
+    }
+    box.append(g);
+  } else if (c.t === 'cores') {
+    const cores = Array.isArray(v) ? v.slice() : [];
+    const linha = el('div', { class: 'cores' });
+    const pintar = () => {
+      linha.replaceChildren();
+      for (let n = 0; n < 3; n++) {
+        const i = el('input', { type: 'color', 'aria-label': `Cor ${n + 1}` });
+        i.value = cores[n] || ['#D4AF6A', '#1C1813', '#F6EFE3'][n];
+        i.addEventListener('input', () => { cores[n] = i.value; definir(p, c.k, cores.filter(Boolean)); semCor.setAttribute('aria-pressed', 'false'); definir(p, 'sem_cores', false); });
+        const w = el('label', { class: 'cor' }, i);
+        if (!cores[n]) w.style.opacity = '.45';
+        i.addEventListener('input', () => { w.style.opacity = '1'; });
+        linha.append(w);
+      }
+      linha.append(semCor);
+    };
+    const semCor = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(!!st.r.sem_cores), text: 'Não tenho, sugiram para mim' });
+    semCor.addEventListener('click', () => {
+      const novo = semCor.getAttribute('aria-pressed') !== 'true';
+      semCor.setAttribute('aria-pressed', String(novo)); definir(p, 'sem_cores', novo);
+      if (novo) { cores.length = 0; definir(p, c.k, []); pintar(); }
+    });
+    pintar();
+    box.append(linha);
+  } else if (c.t === 'upload') {
+    box.append(uploader(c, limparErro));
+  } else if (c.t === 'servicos') {
+    box.append(servicos(p, c, limparErro));
+  }
+  return box;
+}
+
+function servicos(p, c, limparErro) {
+  const w = el('div');
+  let lista = Array.isArray(valor(p, c.k)) && valor(p, c.k).length ? valor(p, c.k) : [{ nome: 'Banho Gold', preco: '', min: '' }, { nome: '', preco: '', min: '' }, { nome: '', preco: '', min: '' }];
+  const salvarLista = () => definir(p, c.k, lista);
+  const desenhar = () => {
+    w.replaceChildren(el('div', { class: 'serv-cab' }, el('span', { text: 'Serviço' }), el('span', { text: 'Preço (R$)' }), el('span', { text: 'Minutos' }), el('span')));
+    lista.forEach((s, n) => {
+      const nome = el('input', { type: 'text', placeholder: 'Ex.: Head Spa', 'aria-label': `Serviço ${n + 1}` }); nome.value = s.nome ?? '';
+      const preco = el('input', { type: 'number', inputmode: 'decimal', min: '0', placeholder: '150', 'aria-label': `Preço do serviço ${n + 1}` }); preco.value = s.preco ?? '';
+      const min = el('input', { type: 'number', inputmode: 'numeric', min: '0', placeholder: '60', 'aria-label': `Duração do serviço ${n + 1}` }); min.value = s.min ?? '';
+      nome.addEventListener('input', () => { s.nome = nome.value; salvarLista(); limparErro(); });
+      preco.addEventListener('input', () => { s.preco = preco.value === '' ? '' : Number(preco.value); salvarLista(); limparErro(); });
+      min.addEventListener('input', () => { s.min = min.value === '' ? '' : Number(min.value); salvarLista(); });
+      const x = el('button', { type: 'button', class: 'x', 'aria-label': 'Remover serviço', text: '×' });
+      x.addEventListener('click', () => { lista.splice(n, 1); if (!lista.length) lista.push({ nome: '', preco: '', min: '' }); salvarLista(); desenhar(); });
+      w.append(el('div', { class: 'serv' }, nome, preco, min, x));
+    });
+    if (lista.length < 20) {
+      const mais = el('button', { type: 'button', class: 'link', text: '+ Adicionar serviço' });
+      mais.addEventListener('click', () => { lista.push({ nome: '', preco: '', min: '' }); salvarLista(); desenhar(); w.querySelectorAll('.serv input[type=text]')[lista.length - 1]?.focus(); });
+      w.append(mais);
+    }
+  };
+  desenhar();
+  return w;
+}
+
+// ====== UPLOADS ======
+async function comprimir(arq) {
+  if (!/^image\/(jpeg|png|webp)$/.test(arq.type) || arq.size < 900 * 1024) return arq;
+  try {
+    const bmp = await createImageBitmap(arq);
+    const lado = 2000, esc = Math.min(1, lado / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(bmp.width * esc); cv.height = Math.round(bmp.height * esc);
+    cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    const tipo = arq.type === 'image/png' ? 'image/png' : 'image/jpeg';
+    const blob = await new Promise((r) => cv.toBlob(r, tipo, 0.86));
+    if (!blob || blob.size >= arq.size) return arq;
+    return new File([blob], arq.name.replace(/\.\w+$/, tipo === 'image/png' ? '.png' : '.jpg'), { type: tipo });
+  } catch { return arq; }
+}
+
+function uploader(c, limparErro) {
+  const w = el('div');
+  const input = el('input', { type: 'file', id: 'c_' + c.k, accept: c.tipo === 'logo' ? 'image/png,image/jpeg,image/webp,image/svg+xml,application/pdf' : 'image/jpeg,image/png,image/webp', hidden: '' });
+  if (c.max > 1) input.multiple = true;
+  const zona = el('label', { class: 'upl', for: 'c_' + c.k });
+  zona.append(el('b', { text: c.tipo === 'logo' ? 'Toque para enviar a logo' : 'Toque para escolher as fotos' }), el('div', { class: 'dica', style: 'margin:4px 0 0', text: c.tipo === 'logo' ? 'PNG, JPG, SVG ou PDF' : `Até ${c.max} fotos` }));
+  const thumbs = el('div', { class: 'thumbs' });
+  const meus = () => st.arquivos.filter((a) => a.tipo === c.tipo);
+  const desenhar = () => {
+    thumbs.replaceChildren();
+    for (const a of meus()) {
+      const t = el('div', { class: 'th' });
+      if (a.preview) t.append(el('img', { src: a.preview, alt: '' })); else t.append(el('span', { text: a.nome || 'arquivo' }));
+      if (a.carregando) t.append(el('div', { class: 'car', text: 'Enviando…' }));
+      else {
+        const x = el('button', { type: 'button', 'aria-label': 'Remover', text: '×' });
+        x.addEventListener('click', () => { st.arquivos = st.arquivos.filter((b) => b !== a); persistir(); desenhar(); });
+        t.append(x);
+      }
+      thumbs.append(t);
+    }
+  };
+  input.addEventListener('change', async () => {
+    const livres = c.max - meus().length;
+    const escolhidos = [...input.files].slice(0, Math.max(0, livres));
+    input.value = '';
+    if (!escolhidos.length) { alert(`Você já enviou o máximo de ${c.max}.`); return; }
+    limparErro();
+    await Promise.all(escolhidos.map(async (arq0) => {
+      const item = { tipo: c.tipo, nome: arq0.name, carregando: true, preview: arq0.type.startsWith('image/') ? URL.createObjectURL(arq0) : null };
+      st.arquivos.push(item); desenhar(); uploadsAtivos++;
+      try {
+        const arq = await comprimir(arq0);
+        if (arq.size > 8 * 1024 * 1024) throw new Error('Arquivo acima de 8 MB');
+        const fd = new FormData();
+        fd.append('sessao', st.sessao); fd.append('tipo', c.tipo); fd.append('arquivo', arq, arq.name);
+        const r = await fetch(API, { method: 'POST', body: fd });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.erro || 'Falha no envio');
+        item.caminho = j.caminho; item.carregando = false;
+      } catch (e) {
+        st.arquivos = st.arquivos.filter((b) => b !== item);
+        alert(`Não consegui enviar "${arq0.name}": ${e.message}`);
+      } finally {
+        uploadsAtivos--;
+        persistir(); desenhar();
+      }
+    }));
+  });
+  desenhar();
+  w.append(input, zona, thumbs);
+  return w;
+}
+// preview não sobrevive a recarregar a página; mantém só o que subiu
+st.arquivos = st.arquivos.filter((a) => a.caminho).map((a) => ({ ...a, carregando: false, preview: null }));
+
+// ====== VALIDAÇÃO ======
+function validar(p) {
+  let primeiro = null;
+  tela.querySelectorAll('.campo').forEach((b) => { b.classList.remove('invalido'); b.querySelector('.erro')?.remove(); });
+  for (const c of p.campos) {
+    const v = valor(p, c.k);
+    let msg = null;
+    if (c.t === 'upload') {
+      const n = st.arquivos.filter((a) => a.tipo === c.tipo && a.caminho).length;
+      if (c.min && n < c.min) msg = `Envie pelo menos ${c.min} fotos.`;
+    } else if (c.t === 'servicos') {
+      const ok = (v || []).filter((s) => String(s.nome || '').trim() && Number(s.preco) > 0);
+      if (ok.length < 2) msg = 'Coloque pelo menos 2 serviços com nome e preço.';
+    } else if (c.req) {
+      const vazio = v == null || v === '' || (Array.isArray(v) && !v.length) || (typeof v === 'string' && !v.trim());
+      if (vazio) msg = 'Responda esta pergunta para continuar.';
+      else if (c.t === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v).trim())) msg = 'Confira o e-mail.';
+      else if (c.t === 'tel' && String(v).replace(/\D/g, '').length < 10) msg = 'Coloque o WhatsApp com DDD.';
+      else if (c.t === 'dinheiro' && !(Number(v) > 0)) msg = 'Coloque um valor maior que zero.';
+    }
+    if (msg) {
+      const b = tela.querySelector(`.campo[data-k="${c.k}"]`);
+      b.classList.add('invalido'); b.append(el('div', { class: 'erro', text: msg }));
+      primeiro = primeiro || b;
+    }
+  }
+  if (primeiro) { primeiro.scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+  return true;
+}
+
+const reprovaFiltro = () => st.f.atende_gold === 'nao' || st.f.tem_espaco === 'nao' || st.f.tem_canais === 'nao';
+
+// ====== REVISÃO / ENVIO ======
+function textoResposta(c, v) {
+  if (c.t === 'um') return (c.op.find((o) => o[0] === v) || [, '—'])[1];
+  if (c.t === 'varios') return (v || []).map((x) => (c.op.find((o) => o[0] === x) || [, x])[1]).join(', ') || '—';
+  if (c.t === 'dinheiro') return v ? `R$ ${v}` : '—';
+  if (c.t === 'cores') return st.r.sem_cores ? 'Sugerir para mim' : (v || []).join('  ') || '—';
+  if (c.t === 'upload') { const n = st.arquivos.filter((a) => a.tipo === c.tipo && a.caminho).length; return n ? `${n} arquivo(s)` : '—'; }
+  if (c.t === 'servicos') return (v || []).filter((s) => s.nome).map((s) => `${s.nome}: R$ ${s.preco || '?'}${s.min ? ` · ${s.min} min` : ''}`).join('\n') || '—';
+  if (c.t === 'data' && v) return v.split('-').reverse().join('/');
+  return v && String(v).trim() ? String(v) : '—';
+}
+function revisao() {
+  $('passo-n').textContent = 'Revisão';
+  $('barra').style.width = '100%';
+  $('avancar').textContent = 'Enviar minhas respostas';
+  $('voltar').hidden = false;
+  tela.append(el('h2', { text: 'Confira antes de enviar' }), el('p', { class: 'sub', text: 'Se algo estiver errado, toque em "editar" na etapa.' }));
+  PASSOS.forEach((p, n) => {
+    if (p.id === 'filtro') return;
+    const edit = el('button', { type: 'button', class: 'link', text: 'editar' });
+    edit.addEventListener('click', () => { st.passo = n; persistir(); render(); });
+    const dl = el('dl', { class: 'rev' });
+    for (const c of p.campos) dl.append(el('dt', { text: c.rot }), el('dd', { text: textoResposta(c, valor(p, c.k)), style: 'white-space:pre-line' }));
+    tela.append(el('div', { class: 'caixa' }, el('div', { style: 'display:flex;justify-content:space-between;align-items:center' }, el('h3', { text: p.titulo, style: 'margin:0' }), edit), dl));
+  });
+  window.scrollTo({ top: 0 });
+}
+
+async function enviar() {
+  if (enviando) return;
+  if (uploadsAtivos > 0) { alert('Espere terminar o envio das fotos.'); return; }
+  enviando = true;
+  const b = $('avancar'); b.disabled = true; const t0 = b.textContent; b.textContent = 'Enviando…';
+  try {
+    const servs = (st.r.servicos || []).filter((s) => String(s.nome || '').trim());
+    const respostas = { ...st.r, servicos: servs };
+    const r = await fetch(API, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ acao: 'enviar', sessao: st.sessao, filtro: st.f, respostas,
+        arquivos: st.arquivos.filter((a) => a.caminho).map((a) => ({ caminho: a.caminho, tipo: a.tipo, nome: a.nome })) }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.erro || 'Falha na conexão');
+    st.enviado = true; st.passo = j.passou ? 'fim' : 'barrada';
+    guardar.limpar();
+    render();
+  } catch (e) {
+    alert(`Não consegui enviar agora: ${e.message}. Suas respostas continuam salvas, tente de novo.`);
+    b.textContent = t0;
+  } finally { enviando = false; b.disabled = false; }
+}
+
+function fim() {
+  $('passo-n').textContent = ''; $('barra').style.width = '100%';
+  const primeiro = String(st.r.nome || '').trim().split(/\s+/)[0] || '';
+  tela.append(el('div', { class: 'fim' },
+    el('div', { class: 'selo', text: '✨' }),
+    el('h1', { text: `Recebido${primeiro ? ', ' + primeiro : ''}!` }),
+    el('p', { class: 'sub', text: `A equipe da Karine já começou a montar o seu kit com a sua marca. Em até ${PRAZO_DIAS} dias você recebe tudo no WhatsApp que informou.` }),
+    el('p', { class: 'aviso', text: 'Pode fechar esta página.' }),
+  ));
+}
+function barrada() {
+  $('passo-n').textContent = ''; $('barra').style.width = '100%';
+  const motivos = [];
+  if (st.f.atende_gold === 'nao') motivos.push('Começar a atender com o Banho Gold: o kit foi feito para quem já tem o serviço rodando ou vai começar em até 30 dias.');
+  if (st.f.tem_espaco === 'nao') motivos.push('Ter um espaço fixo para atender (pode ser um home spa organizado).');
+  if (st.f.tem_canais === 'nao') motivos.push('Ter um Instagram profissional e um WhatsApp para atendimento, que é por onde as vendas acontecem.');
+  tela.append(el('div', { class: 'fim' },
+    el('div', { class: 'selo', text: '🤍' }),
+    el('h2', { text: 'Recebemos, e vamos te ajudar a chegar lá' }),
+    el('p', { class: 'sub', text: 'Pelas suas respostas, falta um passo antes de o kit dar resultado para você:' })),
+    el('div', { class: 'caixa ouro' }, el('ul', { class: 'lista' }, motivos.map((m) => el('li', { text: m })))),
+    el('p', { class: 'sub', text: 'Nossa equipe vai falar com você no WhatsApp para te orientar. Assim que estiver pronta, a gente libera o seu kit.' }),
+  );
+}
+
+// ====== NAVEGAÇÃO ======
+$('avancar').addEventListener('click', async () => {
+  if (st.passo === -1) { st.passo = salvo && typeof salvo.passo === 'number' && salvo.passo > 0 ? salvo.passo : 0; persistir(); return render(); }
+  if (st.passo === 'revisao') return enviar();
+  const p = PASSOS[st.passo];
+  if (!validar(p)) return;
+  if (p.id === 'filtro' && reprovaFiltro()) {
+    if (!confirm('Pelas suas respostas, o kit ainda não vai funcionar para o seu momento. Quer enviar assim mesmo para a equipe te orientar?')) return;
+    return enviar();
+  }
+  if (p.id === 'servicos' && uploadsAtivos > 0) { alert('Espere terminar o envio das fotos.'); return; }
+  st.passo = st.passo + 1 < PASSOS.length ? st.passo + 1 : 'revisao';
+  persistir(); render();
+});
+$('voltar').addEventListener('click', () => {
+  if (st.passo === 'revisao') st.passo = PASSOS.length - 1;
+  else if (typeof st.passo === 'number' && st.passo > 0) st.passo--;
+  persistir(); render();
+});
+
+render();
+}
+</script>
+</body>
+</html>

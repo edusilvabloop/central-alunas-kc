@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Central de Alunas · KC Cursos</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Central Alunas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14110D">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#14110D;--p:#1C1813;--p2:#181410;--ln:#3A3126;--ink:#F6EFE3;--mut:#B5A893;--ok:#22C55E;--oks:rgba(34,197,94,.14);--bad:#F04438;--bads:rgba(240,68,56,.14);--gas:#5B8DEF;--warn:#F5B83D;--warns:rgba(245,184,61,.14);--gold:#D4AF6A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+header h1{font-size:20px;margin:0;flex:1}
+header a{color:var(--mut);text-decoration:none;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mut);font-size:12.5px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filtros button,.btn{background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer}
+.filtros button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.filtros input{flex:1;min-width:180px;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit}
+table{width:100%;border-collapse:collapse;background:var(--p);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--ln);font-size:14px;vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:12.5px;background:var(--p2)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#262017}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-recebido{background:rgba(91,141,239,.16);color:var(--gas)}
+.t-em_producao{background:var(--warns);color:var(--warn)}
+.t-entregue{background:var(--oks);color:var(--ok)}
+.t-reprovada_filtro{background:var(--bads);color:var(--bad)}
+.mut{color:var(--mut)}
+.vazio{padding:40px;text-align:center;color:var(--mut);background:var(--p);border:1px solid var(--ln);border-radius:12px}
+.entrar{max-width:360px;margin:12vh auto;text-align:center}
+.entrar input{width:100%;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:12px;padding:13px;font:inherit;text-align:center;letter-spacing:.15em;text-transform:uppercase;margin:12px 0}
+.btn.pri{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:600;border-radius:12px;padding:12px 16px}
+.painel{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;justify-content:flex-end;z-index:9}
+.painel[hidden]{display:none}
+.gaveta{width:min(640px,100%);height:100%;overflow:auto;background:var(--bg);border-left:1px solid var(--ln);padding:18px 18px 60px}
+.gaveta h2{margin:0 0 2px;font-size:21px}
+.sec{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-top:12px}
+.sec h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.sec dl{margin:0;display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:6px 12px}
+.sec dt{color:var(--mut);font-size:13.5px}
+.sec dd{margin:0;white-space:pre-line}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.fotos a{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--p2);border:1px solid var(--ln);color:var(--mut);font-size:12px;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acoes .btn[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+textarea{width:100%;min-height:80px;background:var(--p2);border:1px solid var(--ln);color:var(--ink);border-radius:10px;padding:10px;font:inherit}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:4px;border:1px solid var(--ln)}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="painel" id="painel" hidden><div class="gaveta" id="gaveta" role="dialog" aria-modal="true"></div></div>
+<script>
+{
+const API = 'https://pqmqdelhadkacsiryfeh.supabase.co/functions/v1/briefing';
+const LINK_FORM = new URL('briefing.html', location.href).href;
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...filhos) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const f of filhos.flat()) if (f != null) e.append(f);
+  return e;
+};
+const CHAVE_COD = 'kc_alunas_codigo';
+const guardar = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: (k) => { try { localStorage.removeItem(k); } catch {} } };
+const STATUS = { recebido: 'Recebido', em_producao: 'Em produção', entregue: 'Entregue', reprovada_filtro: 'Barrada no filtro' };
+const st = { codigo: guardar.get(CHAVE_COD) || '', alunas: [], filtro: 'ativos', busca: '' };
+
+async function chamar(body) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, codigo: st.codigo }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) { const e = new Error(j.erro || 'Falha na conexão'); e.status = r.status; throw e; }
+  return j;
+}
+const dataHora = (s) => new Date(s).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Fortaleza' });
+const dias = (s) => Math.floor((Date.now() - Date.parse(s)) / 86400e3);
+const wa = (n) => 'https://wa.me/' + (String(n).startsWith('55') ? n : '55' + n);
+
+function telaEntrar(erro) {
+  const app = $('app'); app.replaceChildren();
+  const i = el('input', { placeholder: 'CÓDIGO', autocomplete: 'off', 'aria-label': 'Código de acesso' });
+  const b = el('button', { class: 'btn pri', text: 'Entrar' });
+  const ir = async () => { st.codigo = i.value.trim().toUpperCase(); b.disabled = true; await carregar(); b.disabled = false; };
+  b.addEventListener('click', ir); i.addEventListener('keydown', (e) => e.key === 'Enter' && ir());
+  app.append(el('div', { class: 'entrar' }, el('h1', { text: 'Central de Alunas', style: 'font-size:22px' }), el('p', { class: 'mut', text: 'Digite o código de acesso da equipe.' }), i, b, erro ? el('p', { style: 'color:var(--bad)', text: erro }) : null));
+  i.focus();
+}
+
+async function carregar() {
+  try {
+    const j = await chamar({ acao: 'listar' });
+    st.alunas = j.alunas || [];
+    guardar.set(CHAVE_COD, st.codigo);
+    telaLista();
+  } catch (e) {
+    if (e.status === 403) { guardar.del(CHAVE_COD); return telaEntrar('Código incorreto.'); }
+    telaEntrar(e.message);
+  }
+}
+
+function telaLista() {
+  const app = $('app'); app.replaceChildren();
+  const cont = (s) => st.alunas.filter((a) => a.status === s).length;
+  const atrasadas = st.alunas.filter((a) => ['recebido', 'em_producao'].includes(a.status) && dias(a.criado_em) >= 5).length;
+  const copiar = el('button', { class: 'btn', text: '🔗 Copiar link do formulário' });
+  copiar.addEventListener('click', async () => { try { await navigator.clipboard.writeText(LINK_FORM); copiar.textContent = '✓ Link copiado'; } catch { prompt('Copie o link:', LINK_FORM); } });
+  const atual = el('button', { class: 'btn', text: '↻ Atualizar' });
+  atual.addEventListener('click', carregar);
+  const sair = el('button', { class: 'btn', text: 'Sair' });
+  sair.addEventListener('click', () => { guardar.del(CHAVE_COD); st.codigo = ''; telaEntrar(); });
+  app.append(
+    el('header', {}, el('h1', { text: 'Central de Alunas' }), copiar, atual, sair),
+    el('div', { class: 'kpis' },
+      el('div', { class: 'kpi' }, el('b', { text: String(cont('recebido')) }), el('span', { text: 'Na fila (recebidas)' })),
+      el('div', { class: 'kpi' }, el('b', { text: String(cont('em_producao')) }), el('span', { text: 'Em produção' })),
+      el('div', { class: 'kpi' }, el('b', { text: String(cont('entregue')) }), el('span', { text: 'Entregues' })),
+      el('div', { class: 'kpi' }, el('b', { text: String(atrasadas), style: atrasadas ? 'color:var(--warn)' : '' }), el('span', { text: 'Com 5+ dias sem entrega' })),
+    ),
+  );
+  const fil = el('div', { class: 'filtros' });
+  for (const [k, t] of [['ativos', 'Na fila + produção'], ['entregue', 'Entregues'], ['reprovada_filtro', 'Barradas'], ['todas', 'Todas']]) {
+    const b = el('button', { 'aria-pressed': String(st.filtro === k), text: t });
+    b.addEventListener('click', () => { st.filtro = k; telaLista(); });
+    fil.append(b);
+  }
+  const busca = el('input', { placeholder: 'Buscar nome, e-mail, cidade…', 'aria-label': 'Buscar' });
+  busca.value = st.busca;
+  busca.addEventListener('input', () => { st.busca = busca.value; desenharTabela(); });
+  fil.append(busca);
+  const area = el('div', { id: 'tabela' });
+  app.append(fil, area);
+  desenharTabela();
+}
+
+function desenharTabela() {
+  const q = st.busca.trim().toLowerCase();
+  const lista = st.alunas.filter((a) => {
+    if (st.filtro === 'ativos' && !['recebido', 'em_producao'].includes(a.status)) return false;
+    if (!['ativos', 'todas'].includes(st.filtro) && a.status !== st.filtro) return false;
+    if (q && ![a.nome, a.email, a.cidade, a.nome_espaco].some((x) => String(x || '').toLowerCase().includes(q))) return false;
+    return true;
+  });
+  const area = $('tabela'); area.replaceChildren();
+  if (!lista.length) { area.append(el('div', { class: 'vazio', text: st.alunas.length ? 'Nenhuma aluna neste filtro.' : 'Nenhuma aluna preencheu ainda. Copie o link do formulário e envie depois da compra.' })); return; }
+  const tb = el('tbody');
+  for (const a of lista) {
+    const tr = el('tr', {},
+      el('td', {}, el('div', { text: a.nome || '—' }), el('div', { class: 'mut', text: a.nome_espaco || '' })),
+      el('td', { class: 'hide-m' }, el('div', { text: a.cidade || '—' })),
+      el('td', {}, el('span', { class: 'tag t-' + a.status, text: STATUS[a.status] || a.status })),
+      el('td', { class: 'hide-m' }, el('span', { text: a.compra_confirmada ? '✓ comprou' : '⚠ e-mail não achado', class: a.compra_confirmada ? '' : 'mut' })),
+      el('td', {}, el('div', { text: dataHora(a.criado_em) }), el('div', { class: 'mut', text: a.status === 'entregue' ? '' : `há ${dias(a.criado_em)} dia(s)` })),
+    );
+    tr.addEventListener('click', () => abrir(a.id));
+    tb.append(tr);
+  }
+  area.append(el('table', {}, el('thead', {}, el('tr', {}, el('th', { text: 'Aluna' }), el('th', { class: 'hide-m', text: 'Cidade' }), el('th', { text: 'Status' }), el('th', { class: 'hide-m', text: 'Compra' }), el('th', { text: 'Enviado' }))), tb));
+}
+
+// ====== DETALHE ======
+const ROT = {
+  atende_gold: 'Atende Banho Gold', tem_espaco: 'Espaço fixo', tem_canais: 'Instagram + WhatsApp', maior_preco: 'Serviço mais caro', modo_combo: 'Modo dos combos',
+  nome_espaco: 'Nome do espaço', instagram: 'Instagram', cidade: 'Cidade', bairro: 'Bairro', cores: 'Cores', sem_cores: 'Sem cores (sugerir)', estilo: 'Estilo da marca',
+  servicos: 'Serviços', mais_vendido: 'Mais vendido', quer_vender: 'Quer vender mais', clientes_dia: 'Clientes por dia', vende_produtos: 'Produtos que vende',
+  idade_cliente: 'Idade da cliente', perfil_cliente: 'Perfil da cliente', motivos: 'Por que procura', objecao: 'Objeções',
+  grafica: 'Gráfica perto', orcamento_caixa: 'Orçamento da caixa', entrega_presente: 'Entrega do presente', validade: 'Validade do vale',
+  whats_business: 'WhatsApp Business', base_clientes: 'Clientes salvas', pagamentos: 'Pagamentos', parcelas: 'Parcelas', tom: 'Tom de voz',
+  dias_atende: 'Dias de atendimento', meses_fortes: 'Meses fortes', meses_fracos: 'Meses fracos', aniversario_espaco: 'Inauguração do espaço', datas_cidade: 'Datas da cidade', campanhas_feitas: 'Campanhas que funcionaram',
+};
+const GRUPOS = [
+  ['Filtro', ['atende_gold', 'tem_espaco', 'tem_canais', 'maior_preco', 'modo_combo'], 'f'],
+  ['Marca', ['nome_espaco', 'instagram', 'cidade', 'bairro', 'estilo', 'cores', 'sem_cores']],
+  ['Serviços', ['servicos', 'mais_vendido', 'quer_vender', 'clientes_dia', 'vende_produtos']],
+  ['Cliente', ['idade_cliente', 'perfil_cliente', 'motivos', 'objecao']],
+  ['Presente', ['grafica', 'orcamento_caixa', 'entrega_presente', 'validade']],
+  ['WhatsApp', ['whats_business', 'base_clientes', 'pagamentos', 'parcelas', 'tom']],
+  ['Calendário', ['dias_atende', 'meses_fortes', 'meses_fracos', 'aniversario_espaco', 'datas_cidade', 'campanhas_feitas']],
+];
+function fmt(k, v) {
+  if (v == null || v === '' || (Array.isArray(v) && !v.length)) return '—';
+  if (k === 'servicos') return v.map((s) => `${s.nome}: R$ ${s.preco || '?'}${s.min ? ` · ${s.min} min` : ''}`).join('\n');
+  if (k === 'maior_preco') return `R$ ${v}`;
+  if (typeof v === 'boolean') return v ? 'Sim' : 'Não';
+  if (Array.isArray(v)) return v.join(', ');
+  if (v === 'sim') return 'Sim'; if (v === 'nao') return 'Não';
+  return String(v);
+}
+function resumoTexto(a) {
+  const linhas = [`BRIEFING · ${a.nome} (${a.nome_espaco || '—'}) · id ${a.id}`, `E-mail: ${a.email} · WhatsApp: ${a.whatsapp}`];
+  for (const [t, ks, g] of GRUPOS) {
+    linhas.push('', `## ${t}`);
+    const src = g === 'f' ? a.filtro : a.respostas;
+    for (const k of ks) linhas.push(`- ${ROT[k]}: ${fmt(k, src?.[k])}`);
+  }
+  linhas.push('', `Arquivos: ${(a.arquivos || []).length}`);
+  return linhas.join('\n');
+}
+
+async function abrir(id) {
+  const g = $('gaveta'); g.replaceChildren(el('p', { class: 'mut', text: 'Carregando…' }));
+  $('painel').hidden = false;
+  try {
+    const { aluna: a } = await chamar({ acao: 'detalhe', id });
+    g.replaceChildren();
+    const fechar = el('button', { class: 'btn', text: '✕ Fechar' });
+    fechar.addEventListener('click', () => fecharPainel());
+    g.append(el('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:start' },
+      el('div', {}, el('h2', { text: a.nome }), el('div', { class: 'mut', text: `${a.nome_espaco || ''} · ${a.cidade || ''}` })), fechar));
+
+    const contato = el('div', { class: 'acoes' },
+      el('a', { class: 'btn', href: wa(a.whatsapp), target: '_blank', rel: 'noopener', text: '💬 WhatsApp' }),
+      el('a', { class: 'btn', href: 'mailto:' + a.email, text: '✉ ' + a.email }));
+    const cp = el('button', { class: 'btn', text: '📋 Copiar briefing' });
+    cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(resumoTexto(a)); cp.textContent = '✓ Copiado'; } catch { prompt('Copie:', resumoTexto(a)); } });
+    contato.append(cp);
+    g.append(contato);
+
+    if (!a.passou_filtro) g.append(el('div', { class: 'sec', style: 'border-color:var(--bad)' }, el('h3', { text: 'Barrada no filtro', style: 'color:var(--bad)' }), el('div', { text: a.motivo_filtro || '' })));
+    if (!a.compra_confirmada) g.append(el('div', { class: 'sec', style: 'border-color:var(--warn)' }, el('h3', { text: 'Compra não localizada', style: 'color:var(--warn)' }), el('div', { text: 'Não achei venda paga na Kiwify com este e-mail. Confira antes de produzir.' })));
+
+    // status
+    const sts = el('div', { class: 'acoes' });
+    for (const [k, t] of Object.entries(STATUS)) {
+      const b = el('button', { class: 'btn', 'aria-pressed': String(a.status === k), text: t });
+      b.addEventListener('click', async () => {
+        try { await chamar({ acao: 'status', id: a.id, status: k }); a.status = k; sts.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); const l = st.alunas.find((x) => x.id === a.id); if (l) l.status = k; }
+        catch (e) { alert(e.message); }
+      });
+      sts.append(b);
+    }
+    const obs = el('textarea', { placeholder: 'Anotações da equipe (link da entrega, pendências…)' });
+    obs.value = a.observacao_equipe || '';
+    const salvarObs = el('button', { class: 'btn', text: 'Salvar anotação' });
+    salvarObs.addEventListener('click', async () => { try { await chamar({ acao: 'status', id: a.id, observacao: obs.value }); salvarObs.textContent = '✓ Salvo'; } catch (e) { alert(e.message); } });
+    const excluir = el('button', { class: 'btn', style: 'color:var(--bad);border-color:rgba(240,68,56,.4);margin-left:auto', text: 'Excluir aluna' });
+    excluir.addEventListener('click', async () => {
+      if (!confirm(`Excluir ${a.nome} e todos os arquivos dela? Não dá para desfazer.`)) return;
+      try { await chamar({ acao: 'excluir', id: a.id }); st.alunas = st.alunas.filter((x) => x.id !== a.id); $('painel').hidden = true; telaLista(); }
+      catch (e) { alert(e.message); }
+    });
+    g.append(el('div', { class: 'sec' }, el('h3', { text: 'Status da entrega' }), sts, el('div', { style: 'margin-top:10px' }, obs), el('div', { class: 'acoes' }, salvarObs, excluir)));
+
+    // arquivos
+    const logos = (a.arquivos || []).filter((x) => x.tipo === 'logo');
+    const fotos = (a.arquivos || []).filter((x) => x.tipo === 'foto');
+    const grade = (lista) => el('div', { class: 'fotos' }, lista.map((x) => {
+      const ok = typeof x.url === 'string' && x.url.startsWith('https://');
+      const link = el('a', ok ? { href: x.url, target: '_blank', rel: 'noopener', title: x.nome || '' } : {});
+      if (ok && !/\.pdf$/i.test(x.caminho)) link.append(el('img', { src: x.url, alt: x.nome || '', loading: 'lazy' })); else link.append(el('span', { text: x.nome || 'arquivo' }));
+      return link;
+    }));
+    g.append(el('div', { class: 'sec' }, el('h3', { text: `Logo (${logos.length})` }), logos.length ? grade(logos) : el('div', { class: 'mut', text: 'Sem logo: montar com o nome.' }),
+      el('h3', { text: `Fotos (${fotos.length})`, style: 'margin-top:14px' }), fotos.length ? grade(fotos) : el('div', { class: 'mut', text: 'Sem fotos.' })));
+
+    // respostas
+    for (const [t, ks, gr] of GRUPOS) {
+      const src = gr === 'f' ? a.filtro : a.respostas;
+      const dl = el('dl');
+      for (const k of ks) {
+        const dd = el('dd', { text: fmt(k, src?.[k]) });
+        if (k === 'cores' && Array.isArray(src?.cores)) { dd.replaceChildren(...src.cores.filter((c) => /^#[0-9a-f]{6}$/i.test(c)).map((c) => el('span', {}, el('span', { class: 'sw', style: `background:${c}` }), c + '  '))); }
+        dl.append(el('dt', { text: ROT[k] }), dd);
+      }
+      g.append(el('div', { class: 'sec' }, el('h3', { text: t }), dl));
+    }
+  } catch (e) {
+    if (e.status === 403) { $('painel').hidden = true; return telaEntrar('Código expirou, entre de novo.'); }
+    g.replaceChildren(el('p', { style: 'color:var(--bad)', text: e.message }));
+  }
+}
+const fecharPainel = () => { if ($('painel').hidden) return; $('painel').hidden = true; if ($('tabela')) telaLista(); };
+$('painel').addEventListener('click', (e) => { if (e.target.id === 'painel') fecharPainel(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharPainel(); });
+
+st.codigo ? carregar() : telaEntrar();
+}
+</script>
+</body>
+</html>
