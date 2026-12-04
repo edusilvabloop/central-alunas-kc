@@ -127,7 +127,7 @@ function telaLista() {
   const sair = el('button', { class: 'btn', text: 'Sair' });
   sair.addEventListener('click', () => { guardar.del(CHAVE_COD); st.codigo = ''; telaEntrar(); });
   app.append(
-    el('header', {}, el('h1', { text: 'Central de Alunas' }), copiar, atual, sair),
+    el('header', {}, el('h1', { text: 'Central de Alunas' }), el('a', { class: 'btn', href: 'certificados-equipe.html', text: '🎓 Certificados', style: 'color:var(--ink)' }), copiar, atual, sair),
     el('div', { class: 'kpis' },
       el('div', { class: 'kpi' }, el('b', { text: String(cont('recebido')) }), el('span', { text: 'Na fila (recebidas)' })),
       el('div', { class: 'kpi' }, el('b', { text: String(cont('em_producao')) }), el('span', { text: 'Em produção' })),

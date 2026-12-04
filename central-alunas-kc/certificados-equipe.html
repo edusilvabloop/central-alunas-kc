@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Certificados · Central de Alunas</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14110D">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#14110D;--p:#1C1813;--p2:#181410;--ln:#3A3126;--ink:#F6EFE3;--mut:#B5A893;--gold:#D4AF6A;--bad:#F04438;--ok:#22C55E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+header h1{font-size:20px;margin:0;flex:1}
+a{color:var(--gold)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mut);font-size:12.5px}
+.btn{background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:600;border-radius:12px;padding:12px 16px}
+.btn.perigo{border-color:rgba(240,68,56,.5);color:#ff9b91}
+.caixa{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:14px}
+.caixa h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.link{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.link code{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:6px 9px;font-size:13px;word-break:break-all;flex:1;min-width:200px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filtros button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.filtros input{flex:1;min-width:180px;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit}
+table{width:100%;border-collapse:collapse;background:var(--p);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--ln);font-size:14px;vertical-align:middle}
+th{color:var(--mut);font-weight:500;font-size:12.5px;background:var(--p2)}
+td .acoes{display:flex;gap:6px;flex-wrap:wrap}
+.mut{color:var(--mut)}
+.vazio{padding:40px;text-align:center;color:var(--mut);background:var(--p);border:1px solid var(--ln);border-radius:12px}
+.entrar{max-width:360px;margin:12vh auto;text-align:center}
+.entrar input{width:100%;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:12px;padding:13px;font:inherit;text-align:center;letter-spacing:.15em;text-transform:uppercase;margin:12px 0}
+@media (max-width:720px){.hide-m{display:none}.kpis{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+{
+const API = 'https://pqmqdelhadkacsiryfeh.supabase.co/functions/v1/certificado';
+const LINKS = {
+  gold: new URL('certificado.html?curso=gold', location.href).href,
+  headspa: new URL('certificado.html?curso=headspa', location.href).href,
+};
+const CURSO = { gold: 'Spa de Banho Gold', headspa: 'HeadSpa Simplificado' };
+const CHAVE_COD = 'kc_alunas_codigo';
+const guardar = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: (k) => { try { localStorage.removeItem(k); } catch {} } };
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...filhos) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const f of filhos.flat()) if (f != null) e.append(f);
+  return e;
+};
+const st = { codigo: guardar.get(CHAVE_COD) || '', lista: [], filtro: 'todos', busca: '' };
+async function chamar(body) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, codigo: st.codigo }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) { const e = new Error(j.erro || 'Falha na conexão'); e.status = r.status; throw e; }
+  return j;
+}
+const dataHora = (s) => new Date(s).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Fortaleza' });
+
+function telaEntrar(erro) {
+  const app = $('app'); app.replaceChildren();
+  const i = el('input', { placeholder: 'CÓDIGO', autocomplete: 'off', 'aria-label': 'Código de acesso' });
+  const b = el('button', { class: 'btn pri', text: 'Entrar' });
+  const ir = async () => { st.codigo = i.value.trim().toUpperCase(); b.disabled = true; await carregar(); b.disabled = false; };
+  b.addEventListener('click', ir); i.addEventListener('keydown', (e) => e.key === 'Enter' && ir());
+  app.append(el('div', { class: 'entrar' }, el('h1', { text: 'Certificados', style: 'font-size:22px' }), el('p', { class: 'mut', text: 'Digite o código de acesso da Central de Alunas.' }), i, b, erro ? el('p', { style: 'color:var(--bad)', text: erro }) : null));
+  i.focus();
+}
+async function carregar() {
+  try {
+    const j = await chamar({ acao: 'listar' });
+    st.lista = j.certificados || [];
+    guardar.set(CHAVE_COD, st.codigo);
+    tela();
+  } catch (e) {
+    if (e.status === 403) { guardar.del(CHAVE_COD); return telaEntrar('Código incorreto.'); }
+    telaEntrar(e.message);
+  }
+}
+function copiarBtn(txt) {
+  const b = el('button', { class: 'btn', text: 'Copiar' });
+  b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(txt); b.textContent = '✓ Copiado'; } catch { prompt('Copie o link:', txt); } });
+  return b;
+}
+function tela() {
+  const app = $('app'); app.replaceChildren();
+  const atual = el('button', { class: 'btn', text: '↻ Atualizar' }); atual.addEventListener('click', carregar);
+  const hoje = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Fortaleza' });
+  const deHoje = st.lista.filter((c) => new Date(c.emitido_em).toLocaleDateString('pt-BR', { timeZone: 'America/Fortaleza' }) === hoje).length;
+  app.append(
+    el('header', {}, el('h1', { text: '🎓 Certificados emitidos' }), atual, el('a', { class: 'btn', href: './', text: '← Central de Alunas' })),
+    el('div', { class: 'kpis' },
+      el('div', { class: 'kpi' }, el('b', { text: String(st.lista.filter((c) => c.curso === 'gold').length) }), el('span', { text: 'Spa de Banho Gold' })),
+      el('div', { class: 'kpi' }, el('b', { text: String(st.lista.filter((c) => c.curso === 'headspa').length) }), el('span', { text: 'HeadSpa Simplificado' })),
+      el('div', { class: 'kpi' }, el('b', { text: String(deHoje) }), el('span', { text: 'Emitidos hoje' }))),
+    el('div', { class: 'caixa' }, el('h3', { text: 'Links para a última aula' }),
+      el('div', { class: 'link' }, el('span', { class: 'mut', text: 'Gold:' }), el('code', { text: LINKS.gold }), copiarBtn(LINKS.gold)),
+      el('div', { class: 'link' }, el('span', { class: 'mut', text: 'HeadSpa:' }), el('code', { text: LINKS.headspa }), copiarBtn(LINKS.headspa))),
+  );
+  const fil = el('div', { class: 'filtros' });
+  for (const [k, t] of [['todos', 'Todos'], ['gold', 'Gold'], ['headspa', 'HeadSpa']]) {
+    const b = el('button', { class: 'btn', 'aria-pressed': String(st.filtro === k), text: t });
+    b.addEventListener('click', () => { st.filtro = k; tela(); });
+    fil.append(b);
+  }
+  const busca = el('input', { placeholder: 'Buscar nome ou e-mail…', 'aria-label': 'Buscar' });
+  busca.value = st.busca; busca.addEventListener('input', () => { st.busca = busca.value; tabela(); });
+  fil.append(busca);
+  app.append(fil, el('div', { id: 'tabela' }));
+  tabela();
+}
+function tabela() {
+  const q = st.busca.trim().toLowerCase();
+  const lista = st.lista.filter((c) => (st.filtro === 'todos' || c.curso === st.filtro) &&
+    (!q || `${c.nome_certificado} ${c.email}`.toLowerCase().includes(q)));
+  const area = $('tabela'); area.replaceChildren();
+  if (!lista.length) return area.append(el('div', { class: 'vazio', text: st.lista.length ? 'Nada encontrado.' : 'Nenhum certificado emitido ainda.' }));
+  const tb = el('tbody');
+  for (const c of lista) {
+    const baixar = el('button', { class: 'btn', text: 'Baixar' });
+    baixar.addEventListener('click', async () => { try { const j = await chamar({ acao: 'baixar', id: c.id }); window.open(j.url, '_blank'); } catch (e) { alert(e.message); } });
+    const liberar = el('button', { class: 'btn perigo', text: 'Liberar 2ª via' });
+    liberar.addEventListener('click', async () => {
+      if (!confirm(`Liberar segunda via para ${c.nome_certificado}?\n\nO certificado atual será apagado e ela poderá emitir de novo pelo mesmo link (inclusive corrigindo o nome).`)) return;
+      try { await chamar({ acao: 'liberar', id: c.id }); st.lista = st.lista.filter((x) => x.id !== c.id); tela(); } catch (e) { alert(e.message); }
+    });
+    tb.append(el('tr', {},
+      el('td', {}, el('b', { text: c.nome_certificado }), el('div', { class: 'mut', text: c.email })),
+      el('td', { class: 'hide-m', text: CURSO[c.curso] || c.curso }),
+      el('td', { class: 'hide-m', text: c.data_certificado }),
+      el('td', { class: 'hide-m mut', text: dataHora(c.emitido_em) }),
+      el('td', {}, el('div', { class: 'acoes' }, baixar, liberar))));
+  }
+  area.append(el('table', {}, el('thead', {}, el('tr', {},
+    el('th', { text: 'Aluna' }), el('th', { class: 'hide-m', text: 'Curso' }), el('th', { class: 'hide-m', text: 'Data no certificado' }),
+    el('th', { class: 'hide-m', text: 'Emitido em' }), el('th', { text: '' }))), tb));
+}
+st.codigo ? carregar() : telaEntrar();
+}
+</script>
+</body>
+</html>

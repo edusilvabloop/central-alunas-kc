@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emitir certificado · Karine Cybelle</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14110D">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110D; --card:#1C1813; --card2:#231E17; --ln:#3A3126; --ink:#F6EFE3; --mut:#B5A893;
+  --gold:#D4AF6A; --gold2:#F0D49A; --goldS:rgba(212,175,106,.14); --bad:#F07A6A; --ok:#7BD39A; --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(1200px 500px at 50% -200px,rgba(212,175,106,.18),transparent 70%),var(--bg)}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px calc(40px + env(safe-area-inset-bottom))}
+.marca{font:600 13px/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:4px 0 26px}
+h1{font:600 34px/1.12 "Cormorant Garamond",Georgia,serif;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 24px}
+.campo{margin:0 0 20px}
+.campo>label,.rot{display:block;font-weight:600;margin-bottom:8px}
+.dica{display:block;font-size:13.5px;color:var(--mut);font-weight:400;margin:-4px 0 10px}
+input[type=text],input[type=email],input[type=tel]{width:100%;background:var(--card);border:1px solid var(--ln);color:var(--ink);border-radius:12px;padding:13px 14px;font:inherit;outline:none;transition:border-color .2s}
+input:focus{border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 15px;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--gold);background:var(--goldS);color:var(--gold2)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px 18px;font:600 16px Inter;cursor:pointer;text-align:center;text-decoration:none}
+.btn.pri{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1B150C}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--ln);margin-top:10px}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.caixa{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:18px;margin-bottom:18px}
+.caixa.ouro{border-color:rgba(212,175,106,.45);background:linear-gradient(180deg,rgba(212,175,106,.10),transparent),var(--card)}
+.caixa p{margin:0 0 10px}.caixa p:last-child{margin:0}
+.erro{color:var(--bad);font-size:14.5px;margin:10px 0 0}
+.previa{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--ln);background:var(--card2);margin:4px 0 18px}
+.previa canvas{display:block;width:100%;height:auto}
+.zoom{border-radius:12px;overflow:hidden;border:1px solid var(--ln);margin:-8px 0 18px}
+.zoom canvas{display:block;width:100%;height:auto}
+.conf{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;margin:0 0 18px;cursor:pointer}
+.conf input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--gold);flex:0 0 auto}
+.selo{width:84px;height:84px;margin:10px auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:var(--goldS);border:1px solid rgba(212,175,106,.45)}
+.centro{text-align:center}
+.mut{color:var(--mut)}
+.aviso{font-size:13px;color:var(--mut);text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="marca">Karine Cybelle · KC Academy</div>
+  <main id="tela" aria-live="polite"></main>
+</div>
+
+<script>
+{
+// ====== CONFIGURAÇÃO ======
+const API = 'https://pqmqdelhadkacsiryfeh.supabase.co/functions/v1/certificado';
+const SUPORTE = 'https://wa.me/5588996643956';
+const CURSOS = {
+  gold: { nome: 'Spa de Banho Gold', previa: 'cert/gold-previa.jpg', fonte: 'cert/MsMadi-Regular.ttf' },
+  headspa: { nome: 'HeadSpa Simplificado', previa: 'cert/headspa-previa.jpg', fonte: 'cert/LibreCaslonDisplay-Regular.ttf' },
+};
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...filhos) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const f of filhos.flat()) if (f != null) e.append(f);
+  return e;
+};
+const put = (t, ...itens) => t.append(...itens.flat().filter((x) => x != null));
+const params = new URLSearchParams(location.search);
+const st = { curso: CURSOS[params.get('curso')] ? params.get('curso') : '', fixo: !!CURSOS[params.get('curso')], email: '', tel4: '', nome: '' };
+
+async function chamar(body) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!j.ok) throw new Error(j.erro || 'Não consegui conectar. Confira sua internet e tente de novo.');
+  return j;
+}
+
+// "maria DA silva" -> "Maria da Silva"
+const MINUSC = ['de', 'da', 'do', 'das', 'dos', 'e', 'di', 'du', 'del', 'van', 'von'];
+function formatarNome(s) {
+  return String(s || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('pt-BR').split(' ')
+    .map((p, i) => (i > 0 && MINUSC.includes(p)) ? p : p.split('-').map((q) => q.charAt(0).toLocaleUpperCase('pt-BR') + q.slice(1)).join('-'))
+    .join(' ');
+}
+const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+function dataHoje() {
+  const p = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Fortaleza', day: '2-digit', month: 'numeric', year: 'numeric' }).formatToParts(new Date());
+  const g = (t) => p.find((x) => x.type === t).value;
+  return `${g('day')} de ${MESES[Number(g('month')) - 1]} de ${g('year')}`;
+}
+
+// ====== PRÉVIA (mesmas posições do PDF; imagem com metade da resolução) ======
+const cache = {};
+function carregarImg(src) {
+  return cache[src] ||= new Promise((ok, falha) => { const i = new Image(); i.onload = () => ok(i); i.onerror = falha; i.src = src; });
+}
+let fontesProntas = null;
+function carregarFontes() {
+  return fontesProntas ||= Promise.all([
+    new FontFace('CertGold', `url(${CURSOS.gold.fonte})`).load(),
+    new FontFace('CertHead', `url(${CURSOS.headspa.fonte})`).load(),
+    new FontFace('CertData', 'url(cert/Montserrat-Bold.ttf)').load(),
+  ]).then((fs) => fs.forEach((f) => document.fonts.add(f)));
+}
+function desenhar(cv, img, curso, nome, data) {
+  const K = 0.5; // a prévia tem 1240 px de largura (arte original: 2480)
+  cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+  const c = cv.getContext('2d');
+  c.drawImage(img, 0, 0);
+  c.textBaseline = 'alphabetic'; c.textAlign = 'center';
+  const caber = (fam, txt, maxPx, larg) => { let px = maxPx; for (; px > 40; px--) { c.font = `${px * K}px ${fam}`; if (c.measureText(txt).width <= larg * K) break; } return px; };
+  const escrever = (fam, txt, px, cx, by, cor, peso) => {
+    c.font = `${px * K}px ${fam}`; c.fillStyle = cor; c.fillText(txt, cx * K, by * K);
+    if (peso) { c.lineWidth = peso * K * 1.4; c.strokeStyle = cor; c.lineJoin = 'round'; c.strokeText(txt, cx * K, by * K); }
+  };
+  if (!nome) return;
+  if (curso === 'gold') {
+    const cor = 'rgb(105,74,51)';
+    let txt = nome.split(' ').join('  '), px = caber('CertGold', txt, 210, 1560);
+    if (px < 140) { txt = nome; px = caber('CertGold', txt, 210, 1680); }
+    escrever('CertGold', txt, px, 1235, 2180, cor, 1);
+    escrever('CertData', data, 36, 552, 3090, cor);
+  } else {
+    const cor = 'rgb(72,102,56)';
+    escrever('CertHead', nome, caber('CertHead', nome, 186, 1360), 1240, 2300, cor, 2);
+    escrever('CertData', data, caber('CertData', data, 36, 470), 688, 3115, cor);
+  }
+}
+
+// ====== TELAS ======
+function telaInicio(erro) {
+  const t = $('tela'); t.replaceChildren();
+  const chips = el('div', { class: 'chips', role: 'group', 'aria-label': 'Curso' });
+  for (const [k, c] of Object.entries(CURSOS)) {
+    const b = el('button', { class: 'chip', type: 'button', 'aria-pressed': String(st.curso === k), text: c.nome });
+    b.addEventListener('click', () => { st.curso = k; chips.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); });
+    chips.append(b);
+  }
+  const email = el('input', { type: 'email', id: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'seuemail@exemplo.com' });
+  email.value = st.email;
+  const tel = el('input', { type: 'tel', id: 'tel', inputmode: 'numeric', maxlength: '4', placeholder: 'Ex.: 4321', autocomplete: 'off' });
+  tel.value = st.tel4;
+  tel.addEventListener('input', () => { tel.value = tel.value.replace(/\D/g, '').slice(0, 4); });
+  const msg = el('p', { class: 'erro', role: 'alert' }); if (erro) msg.textContent = erro;
+  const ir = el('button', { class: 'btn pri', type: 'button', text: 'Verificar meu certificado' });
+  const enviar = async () => {
+    st.email = email.value.trim().toLowerCase(); st.tel4 = tel.value;
+    if (!st.curso) return (msg.textContent = 'Escolha o seu curso.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email)) { msg.textContent = 'Digite o e-mail que você usou na compra.'; return email.focus(); }
+    if (st.tel4.length !== 4) { msg.textContent = 'Digite os 4 últimos números do seu telefone.'; return tel.focus(); }
+    ir.disabled = true; ir.textContent = 'Verificando…'; msg.textContent = '';
+    carregarFontes().catch(() => {}); carregarImg(CURSOS[st.curso].previa).catch(() => {});
+    try { resultado(await chamar({ acao: 'verificar', curso: st.curso, email: st.email, tel4: st.tel4 })); }
+    catch (e) { msg.textContent = e.message; ir.disabled = false; ir.textContent = 'Verificar meu certificado'; }
+  };
+  ir.addEventListener('click', enviar);
+  tel.addEventListener('keydown', (e) => e.key === 'Enter' && enviar());
+  put(t, 
+    el('h1', { text: st.fixo ? `Seu certificado do ${CURSOS[st.curso].nome}` : 'Emita seu certificado' }),
+    el('p', { class: 'sub', text: 'Parabéns por chegar até aqui! Confirme seus dados da compra para liberar o seu certificado.' }),
+    st.fixo ? null : el('div', { class: 'campo' }, el('span', { class: 'rot', text: 'Qual curso você concluiu?' }), chips),
+    el('div', { class: 'campo' }, el('label', { for: 'email', text: 'E-mail usado na compra' }), email),
+    el('div', { class: 'campo' }, el('label', { for: 'tel', text: '4 últimos números do seu telefone' }),
+      el('span', { class: 'dica', text: 'O mesmo telefone (WhatsApp) que você informou na compra.' }), tel),
+    ir, msg,
+  );
+}
+
+function telaAviso(titulo, texto, comSuporte, voltar = true) {
+  const t = $('tela'); t.replaceChildren();
+  const v = el('button', { class: 'btn sec', type: 'button', text: 'Voltar' });
+  v.addEventListener('click', () => telaInicio());
+  put(t, 
+    el('h1', { text: titulo }),
+    el('div', { class: 'caixa' }, ...[].concat(texto).map((p) => el('p', { text: p }))),
+    comSuporte ? el('a', { class: 'btn pri', href: SUPORTE, target: '_blank', rel: 'noopener', text: 'Falar com o suporte no WhatsApp' }) : null,
+    voltar ? v : null,
+  );
+}
+
+function resultado(j) {
+  if (j.status === 'liberado') return telaNome(j.nome_compra);
+  if (j.status === 'aguardar') return telaAviso('Quase lá!', [
+    'Seu certificado é liberado depois do prazo de 7 dias da compra.',
+    `Volte aqui a partir de ${j.libera_em} para emitir o seu.`,
+  ], false);
+  if (j.status === 'ja_emitido') return telaAviso('Você já emitiu seu certificado', [
+    'Cada aluna pode emitir 1 certificado por curso.',
+    'Precisa de uma segunda via? Fale com o nosso suporte no WhatsApp.',
+  ], true);
+  if (j.status === 'reembolsado') return telaAviso('Não encontramos uma compra ativa', [
+    'A compra ligada a este e-mail foi cancelada ou reembolsada.',
+    'Se você acha que isso é um engano, fale com o nosso suporte.',
+  ], true);
+  return telaAviso('Não encontramos sua compra', [
+    'Confira se o e-mail e os 4 últimos números do telefone são os mesmos que você usou na compra, e se escolheu o curso certo.',
+    'Se estiver tudo certo e mesmo assim não funcionar, fale com o nosso suporte.',
+  ], true);
+}
+
+async function telaNome(nomeCompra) {
+  const t = $('tela'); t.replaceChildren();
+  st.nome = st.nome || formatarNome(nomeCompra || '');
+  const data = dataHoje();
+  const inp = el('input', { type: 'text', id: 'nome', autocomplete: 'name', maxlength: '60', placeholder: 'Seu nome completo' });
+  inp.value = st.nome;
+  const cv = el('canvas', { role: 'img', 'aria-label': 'Prévia do certificado' });
+  const zoom = el('canvas', { role: 'img', 'aria-label': 'Detalhe do nome na prévia' });
+  const chk = el('input', { type: 'checkbox', id: 'conf' });
+  const msg = el('p', { class: 'erro', role: 'alert' });
+  const emitir = el('button', { class: 'btn pri', type: 'button', text: 'Emitir meu certificado' });
+  let img = null;
+  const atualizar = () => {
+    if (!img) return;
+    desenhar(cv, img, st.curso, formatarNome(inp.value) ? inp.value.replace(/\s+/g, ' ').trim() : '', data);
+    // recorte ampliado da linha do nome
+    const y0 = st.curso === 'gold' ? 960 : 1020, h = 220;
+    zoom.width = cv.width; zoom.height = h;
+    zoom.getContext('2d').drawImage(cv, 0, y0, cv.width, h, 0, 0, cv.width, h);
+  };
+  inp.addEventListener('input', atualizar);
+  inp.addEventListener('blur', () => { inp.value = formatarNome(inp.value); atualizar(); });
+  emitir.addEventListener('click', async () => {
+    const nome = formatarNome(inp.value); inp.value = nome;
+    if (nome.split(' ').length < 2 || nome.length < 5) { msg.textContent = 'Digite seu nome completo, como quer que apareça no certificado.'; return inp.focus(); }
+    if (!/^[\p{L}][\p{L}' -]*[\p{L}]$/u.test(nome)) { msg.textContent = 'Use só letras no nome (sem números ou símbolos).'; return inp.focus(); }
+    if (!chk.checked) return (msg.textContent = 'Confirme que o nome está escrito certinho.');
+    st.nome = nome; msg.textContent = ''; emitir.disabled = true; emitir.textContent = 'Gerando seu certificado…';
+    try { telaPronto(await chamar({ acao: 'emitir', curso: st.curso, email: st.email, tel4: st.tel4, nome })); }
+    catch (e) { msg.textContent = e.message; emitir.disabled = false; emitir.textContent = 'Emitir meu certificado'; }
+  });
+  put(t, 
+    el('h1', { text: 'Tudo certo! Agora confira seu nome' }),
+    el('p', { class: 'sub', text: 'Escreva seu nome exatamente como quer que apareça no certificado, com acentos.' }),
+    el('div', { class: 'campo' }, el('label', { for: 'nome', text: 'Nome no certificado' }), inp),
+    el('div', { class: 'previa' }, cv),
+    el('div', { class: 'zoom' }, zoom),
+    el('label', { class: 'conf', for: 'conf' }, chk, el('span', { text: 'Conferi meu nome e está escrito certinho. Sei que posso emitir só 1 certificado (segunda via só pelo suporte).' })),
+    emitir, msg,
+  );
+  try { [img] = await Promise.all([carregarImg(CURSOS[st.curso].previa), carregarFontes()]); atualizar(); }
+  catch { cv.replaceWith(el('p', { class: 'mut', text: 'Não consegui mostrar a prévia agora, mas você pode emitir normalmente.' })); zoom.remove(); }
+}
+
+function telaPronto(j) {
+  if (j.status && j.status !== 'emitido') return resultado(j);
+  const t = $('tela'); t.replaceChildren();
+  put(t, 
+    el('div', { class: 'centro' }, el('div', { class: 'selo', text: '🎓' }),
+      el('h1', { text: 'Seu certificado está pronto!' }),
+      el('p', { class: 'sub', text: `${j.nome} · ${j.data}` })),
+    el('a', { class: 'btn pri', href: j.url, download: j.arquivo || 'certificado.pdf', text: 'Baixar meu certificado (PDF)' }),
+    el('div', { class: 'caixa ouro', style: 'margin-top:18px' },
+      el('p', { text: 'Salve o arquivo no seu celular ou computador. O link de download vale por 7 dias.' }),
+      el('p', { text: 'Precisa de uma segunda via no futuro? Fale com o nosso suporte no WhatsApp.' })),
+    el('p', { class: 'aviso', text: 'Parabéns pela sua conquista! 💛' }),
+  );
+}
+
+telaInicio();
+}
+</script>
+</body>
+</html>
