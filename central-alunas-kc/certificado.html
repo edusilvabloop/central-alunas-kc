@@ -16,6 +16,7 @@
   --gold:#D4AF6A; --gold2:#F0D49A; --goldS:rgba(212,175,106,.14); --bad:#F07A6A; --ok:#7BD39A; --r:16px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;background:radial-gradient(1200px 500px at 50% -200px,rgba(212,175,106,.18),transparent 70%),var(--bg)}
 .wrap{max-width:560px;margin:0 auto;padding:20px 18px calc(40px + env(safe-area-inset-bottom))}
@@ -256,17 +257,69 @@ async function telaNome(nomeCompra) {
   catch { cv.replaceWith(el('p', { class: 'mut', text: 'Não consegui mostrar a prévia agora, mas você pode emitir normalmente.' })); zoom.remove(); }
 }
 
+// Onde o arquivo vai parar em cada aparelho (muitas alunas não sabem onde fica o download)
+function aparelho() {
+  const ua = navigator.userAgent || '';
+  if (/FBAN|FBAV|Instagram|Line\/|; wv\)|WebView/i.test(ua)) return 'app';
+  if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'iphone';
+  if (/Android/i.test(ua)) return 'android';
+  return 'computador';
+}
+const PASSOS = {
+  iphone: ['Depois de tocar em "Baixar PDF", o certificado fica no app Arquivos (ícone de pasta azul), na pasta Downloads.',
+    'Também dá para abrir o certificado, tocar no ícone de compartilhar (quadrado com seta para cima) e escolher "Salvar em Arquivos".'],
+  android: ['Depois de tocar em "Baixar PDF", puxe a barra de notificações do celular e toque em "Download concluído".',
+    'Ou abra o app Arquivos (ou "Meus Arquivos") e entre na pasta Downloads.'],
+  computador: ['O certificado vai para a pasta Downloads do seu computador.',
+    'No navegador, você também pode clicar no ícone de downloads (setinha para baixo, no canto de cima) para abrir o arquivo.'],
+  app: ['Você está abrindo pelo navegador de um aplicativo, e ele pode não salvar arquivos.',
+    'Toque nos 3 pontinhos (⋮ ou ...) no canto da tela e escolha "Abrir no navegador" (Chrome ou Safari). Depois toque de novo em "Baixar".',
+    'Se preferir, toque em "Ver meu certificado" e tire um print da tela enquanto isso.'],
+};
+
 function telaPronto(j) {
   if (j.status && j.status !== 'emitido') return resultado(j);
   const t = $('tela'); t.replaceChildren();
-  put(t, 
+  const tipo = aparelho();
+  const nomeArq = j.arquivo || 'certificado.pdf';
+  // link para só visualizar (sem forçar download)
+  let ver = j.url;
+  try { const u = new URL(j.url); u.searchParams.delete('download'); ver = u.href; } catch {}
+
+  // "Salvar ou enviar": abre a janela de compartilhar do celular (Arquivos, WhatsApp, Drive...)
+  const compartilhar = el('button', { class: 'btn pri', type: 'button', text: '📲 Salvar ou enviar para o meu WhatsApp', hidden: '' });
+  let arquivo = null;
+  if (navigator.canShare && tipo !== 'computador') {
+    fetch(j.url).then((r) => r.ok ? r.blob() : null).then((b) => {
+      if (!b) return;
+      const f = new File([b], nomeArq, { type: 'application/pdf' });
+      if (navigator.canShare({ files: [f] })) {
+        arquivo = f; compartilhar.hidden = false; baixar.className = 'btn sec';
+        lista.prepend(el('li', { style: 'margin:6px 0', text: tipo === 'iphone'
+          ? 'Mais fácil: toque em "Salvar ou enviar" e escolha "Salvar em Arquivos" ou o seu próprio WhatsApp.'
+          : 'Mais fácil: toque em "Salvar ou enviar" e escolha o seu próprio WhatsApp ou o Google Drive.' }));
+      }
+    }).catch(() => {});
+  }
+  compartilhar.addEventListener('click', async () => {
+    try { await navigator.share({ files: [arquivo], title: 'Meu certificado' }); } catch {}
+  });
+
+  const baixar = el('a', { class: 'btn pri', href: j.url, download: nomeArq, text: '⬇️ Baixar meu certificado (PDF)' });
+  const verBtn = el('a', { class: 'btn sec', href: ver, target: '_blank', rel: 'noopener', text: '👀 Ver meu certificado' });
+  const lista = el('ol', { style: 'margin:0;padding-left:20px' }, PASSOS[tipo].map((p) => el('li', { text: p, style: 'margin:6px 0' })));
+  const guia = el('div', { class: 'caixa ouro', style: 'margin-top:18px', id: 'guia' },
+    el('p', { style: 'font-weight:600;color:var(--gold2)', text: tipo === 'app' ? 'Não conseguiu baixar?' : 'Onde encontrar seu certificado' }), lista);
+  baixar.addEventListener('click', () => { guia.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+
+  put(t,
     el('div', { class: 'centro' }, el('div', { class: 'selo', text: '🎓' }),
       el('h1', { text: 'Seu certificado está pronto!' }),
       el('p', { class: 'sub', text: `${j.nome} · ${j.data}` })),
-    el('a', { class: 'btn pri', href: j.url, download: j.arquivo || 'certificado.pdf', text: 'Baixar meu certificado (PDF)' }),
-    el('div', { class: 'caixa ouro', style: 'margin-top:18px' },
-      el('p', { text: 'Salve o arquivo no seu celular ou computador. O link de download vale por 7 dias.' }),
-      el('p', { text: 'Precisa de uma segunda via no futuro? Fale com o nosso suporte no WhatsApp.' })),
+    compartilhar, baixar, verBtn, guia,
+    el('div', { class: 'caixa' },
+      el('p', { text: '💡 Dica: envie o certificado para o seu próprio WhatsApp. Assim ele fica sempre à mão para mostrar às clientes.' }),
+      el('p', { class: 'mut', text: 'Os botões desta página funcionam por 7 dias. Precisa de uma segunda via depois? Fale com o nosso suporte no WhatsApp.' })),
     el('p', { class: 'aviso', text: 'Parabéns pela sua conquista! 💛' }),
   );
 }
