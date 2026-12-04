@@ -49,6 +49,19 @@ input:focus{border-color:var(--gold)}
 .selo{width:84px;height:84px;margin:10px auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:var(--goldS);border:1px solid rgba(212,175,106,.45)}
 .centro{text-align:center}
 .mut{color:var(--mut)}
+.carinhas{display:flex;justify-content:space-between;gap:6px;margin:6px 0 2px}
+.carinha{flex:1;background:transparent;border:1px solid var(--ln);border-radius:14px;padding:10px 0 8px;color:var(--mut);font:inherit;font-size:11.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s,border-color .15s}
+.carinha span{font-size:30px;line-height:1;filter:grayscale(.35)}
+.carinha:hover span,.carinha[aria-pressed=true] span{filter:none}
+.carinha[aria-pressed=true]{border-color:var(--gold);background:var(--goldS);color:var(--gold2);transform:scale(1.06)}
+textarea{width:100%;min-height:90px;background:var(--card2);border:1px solid var(--ln);color:var(--ink);border-radius:12px;padding:12px;font:inherit;resize:vertical;outline:none}
+textarea:focus{border-color:var(--gold)}
+.oferta{border:1px solid rgba(212,175,106,.55);border-radius:var(--r);padding:20px 18px;margin:18px 0;background:linear-gradient(160deg,rgba(212,175,106,.16),rgba(212,175,106,.03) 60%),var(--card)}
+.oferta .selo-of{font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--gold2);margin-bottom:8px}
+.oferta h2{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+.oferta .preco{margin:14px 0 16px}.oferta .preco s{color:var(--mut);font-size:14px}
+.oferta .preco b{display:block;font-size:26px;color:var(--gold2);line-height:1.2}
+.oferta .preco small{color:var(--mut);font-size:14px}
 .aviso{font-size:13px;color:var(--mut);text-align:center;margin-top:14px}
 </style>
 </head>
@@ -67,6 +80,26 @@ const CURSOS = {
   gold: { nome: 'Spa de Banho Gold', previa: 'cert/gold-previa.jpg', fonte: 'cert/MsMadi-Regular.ttf' },
   headspa: { nome: 'HeadSpa Simplificado', previa: 'cert/headspa-previa.jpg', fonte: 'cert/LibreCaslonDisplay-Regular.ttf' },
 };
+// Oferta mostrada depois do certificado (por curso concluído). Gold: upsell ainda será criado.
+const OFERTAS = {
+  headspa: {
+    selo: '🎁 Condição especial para quem concluiu o HeadSpa',
+    titulo: 'Spa de Banho Gold',
+    texto: 'Um novo serviço para oferecer às suas clientes, com o mesmo método da Karine que você acabou de concluir.',
+    de: 'R$ 500',
+    por: '12x de R$ 29,90',
+    vista: 'ou R$ 289,10 à vista',
+    botao: 'Quero o Spa de Banho Gold',
+    link: 'https://pay.kiwify.com.br/a91bBsV?utm_source=certificado&utm_medium=headspa&utm_campaign=oferta-pos-certificado',
+  },
+};
+const CARINHAS = [
+  { nota: 1, emoji: '😞', txt: 'Não gostei' },
+  { nota: 2, emoji: '😕', txt: 'Regular' },
+  { nota: 3, emoji: '😐', txt: 'Bom' },
+  { nota: 4, emoji: '😊', txt: 'Muito bom' },
+  { nota: 5, emoji: '😍', txt: 'Amei!' },
+];
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...filhos) => {
@@ -320,8 +353,61 @@ function telaPronto(j) {
     el('div', { class: 'caixa' },
       el('p', { text: '💡 Dica: envie o certificado para o seu próprio WhatsApp. Assim ele fica sempre à mão para mostrar às clientes.' }),
       el('p', { class: 'mut', text: 'Os botões desta página funcionam por 7 dias. Precisa de uma segunda via depois? Fale com o nosso suporte no WhatsApp.' })),
+    blocoAvaliacao(j),
+    blocoOferta(),
     el('p', { class: 'aviso', text: 'Parabéns pela sua conquista! 💛' }),
   );
+}
+
+// ====== AVALIAÇÃO (carinhas no lugar da nota de 0 a 10) ======
+function blocoAvaliacao(j) {
+  const caixa = el('div', { class: 'caixa ouro', style: 'margin-top:18px', id: 'avaliacao' });
+  const enviar = (dados) => fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'avaliar', id: j.id, ...dados }) }).catch(() => {});
+  const linha = el('div', { class: 'carinhas', role: 'group', 'aria-label': 'Sua avaliação do curso' });
+  const depois = el('div');
+  for (const c of CARINHAS) {
+    const b = el('button', { class: 'carinha', type: 'button', 'aria-pressed': 'false', 'aria-label': c.txt }, el('span', { text: c.emoji }), c.txt);
+    b.addEventListener('click', () => {
+      linha.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      enviar({ nota: c.nota });
+      depois.replaceChildren(...respostaNota(c.nota, enviar));
+    });
+    linha.append(b);
+  }
+  caixa.append(el('p', { style: 'font-weight:600;color:var(--gold2)', text: 'Como foi sua experiência com o curso?' }), linha, depois);
+  return caixa;
+}
+function respostaNota(nota, enviar) {
+  if (nota === 5) {
+    const curso = CURSOS[st.curso]?.nome || 'curso';
+    const msg = `Oi! Acabei de receber meu certificado do ${curso} e quero gravar meu depoimento 💛`;
+    const b = el('a', { class: 'btn pri', href: `${SUPORTE}?text=${encodeURIComponent(msg)}`, target: '_blank', rel: 'noopener', text: '🎥 Quero gravar meu depoimento', style: 'margin-top:10px' });
+    b.addEventListener('click', () => enviar({ nota, depoimento: true }));
+    return [el('p', { style: 'margin-top:14px', text: 'Que alegria saber disso! 💛' }),
+      el('p', { text: 'Você toparia gravar um vídeo curtinho (uns 30 segundos) contando sua experiência? Ele inspira outras profissionais a darem esse passo também.' }), b];
+  }
+  const pergunta = nota === 4 ? 'Obrigada! O que faltou para ser nota máxima?' : 'Obrigada pela sinceridade. O que podemos melhorar?';
+  const txt = el('textarea', { maxlength: '1000', placeholder: 'Escreva aqui (opcional)', 'aria-label': pergunta });
+  const ok = el('button', { class: 'btn sec', type: 'button', text: 'Enviar' });
+  const box = el('div', {}, el('p', { style: 'margin-top:14px', text: pergunta }), txt, ok);
+  ok.addEventListener('click', () => {
+    if (!txt.value.trim()) return txt.focus();
+    enviar({ nota, comentario: txt.value });
+    box.replaceChildren(el('p', { style: 'margin-top:14px', text: 'Recebemos! Obrigada por nos ajudar a melhorar 💛' }));
+  });
+  return [box];
+}
+
+// ====== OFERTA ======
+function blocoOferta() {
+  const o = OFERTAS[st.curso];
+  if (!o) return null;
+  return el('div', { class: 'oferta' },
+    el('div', { class: 'selo-of', text: o.selo }),
+    el('h2', { text: o.titulo }),
+    el('p', { class: 'mut', style: 'margin:0', text: o.texto }),
+    el('div', { class: 'preco' }, el('s', { text: `de ${o.de}` }), el('b', { text: `por ${o.por}` }), el('small', { text: o.vista })),
+    el('a', { class: 'btn pri', href: o.link, target: '_blank', rel: 'noopener', text: o.botao }));
 }
 
 telaInicio();

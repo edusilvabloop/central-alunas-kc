@@ -15,7 +15,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-s
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 header h1{font-size:20px;margin:0;flex:1}
 a{color:var(--gold)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .kpi{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:12px}
 .kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
 .kpi span{color:var(--mut);font-size:12.5px}
@@ -37,7 +37,8 @@ td .acoes{display:flex;gap:6px;flex-wrap:wrap}
 .vazio{padding:40px;text-align:center;color:var(--mut);background:var(--p);border:1px solid var(--ln);border-radius:12px}
 .entrar{max-width:360px;margin:12vh auto;text-align:center}
 .entrar input{width:100%;background:var(--p);border:1px solid var(--ln);color:var(--ink);border-radius:12px;padding:13px;font:inherit;text-align:center;letter-spacing:.15em;text-transform:uppercase;margin:12px 0}
-@media (max-width:720px){.hide-m{display:none}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.hide-m{display:none}.kpis{grid-template-columns:repeat(2,1fr)}}
+.coment{border-top:1px solid var(--ln);padding:10px 0}.coment:first-of-type{border-top:0}
 </style>
 </head>
 <body>
@@ -62,7 +63,9 @@ const el = (tag, props = {}, ...filhos) => {
   for (const f of filhos.flat()) if (f != null) e.append(f);
   return e;
 };
-const st = { codigo: guardar.get(CHAVE_COD) || '', lista: [], filtro: 'todos', busca: '' };
+const st = { codigo: guardar.get(CHAVE_COD) || '', lista: [], av: [], filtro: 'todos', busca: '' };
+const CARA = { 1: '😞', 2: '😕', 3: '😐', 4: '😊', 5: '😍' };
+const avDe = (id) => st.av.find((a) => a.certificado_id === id);
 async function chamar(body) {
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, codigo: st.codigo }) });
   const j = await r.json().catch(() => ({}));
@@ -84,6 +87,7 @@ async function carregar() {
   try {
     const j = await chamar({ acao: 'listar' });
     st.lista = j.certificados || [];
+    st.av = j.avaliacoes || [];
     guardar.set(CHAVE_COD, st.codigo);
     tela();
   } catch (e) {
@@ -106,7 +110,9 @@ function tela() {
     el('div', { class: 'kpis' },
       el('div', { class: 'kpi' }, el('b', { text: String(st.lista.filter((c) => c.curso === 'gold').length) }), el('span', { text: 'Spa de Banho Gold' })),
       el('div', { class: 'kpi' }, el('b', { text: String(st.lista.filter((c) => c.curso === 'headspa').length) }), el('span', { text: 'HeadSpa Simplificado' })),
-      el('div', { class: 'kpi' }, el('b', { text: String(deHoje) }), el('span', { text: 'Emitidos hoje' }))),
+      el('div', { class: 'kpi' }, el('b', { text: String(deHoje) }), el('span', { text: 'Emitidos hoje' })),
+      el('div', { class: 'kpi' }, el('b', { text: mediaTxt() }), el('span', { text: `Satisfação (${st.av.length} ${st.av.length === 1 ? 'avaliação' : 'avaliações'})` }))),
+    blocoComentarios(),
     el('div', { class: 'caixa' }, el('h3', { text: 'Links para a última aula' }),
       el('div', { class: 'link' }, el('span', { class: 'mut', text: 'Gold:' }), el('code', { text: LINKS.gold }), copiarBtn(LINKS.gold)),
       el('div', { class: 'link' }, el('span', { class: 'mut', text: 'HeadSpa:' }), el('code', { text: LINKS.headspa }), copiarBtn(LINKS.headspa))),
@@ -123,6 +129,23 @@ function tela() {
   app.append(fil, el('div', { id: 'tabela' }));
   tabela();
 }
+function mediaTxt() {
+  if (!st.av.length) return '—';
+  const m = st.av.reduce((t, a) => t + a.nota, 0) / st.av.length;
+  return `${CARA[Math.round(m)]} ${m.toFixed(1).replace('.', ',')}/5`;
+}
+// Comentários e quem quer gravar depoimento
+function blocoComentarios() {
+  const itens = st.av.filter((a) => a.comentario || a.quis_depoimento);
+  if (!itens.length) return document.createDocumentFragment();
+  const nome = (a) => st.lista.find((c) => c.id === a.certificado_id)?.nome_certificado || a.email;
+  return el('div', { class: 'caixa' }, el('h3', { text: 'Comentários e depoimentos' }),
+    itens.slice(0, 50).map((a) => el('div', { class: 'coment' },
+      el('div', {}, el('b', { text: `${CARA[a.nota]} ${nome(a)}` }), el('span', { class: 'mut', text: ` · ${CURSO[a.curso] || a.curso} · ${dataHora(a.criado_em)}` })),
+      a.quis_depoimento ? el('div', { style: 'color:var(--gold)', text: '🎥 Clicou para gravar depoimento (confira o WhatsApp do suporte)' }) : null,
+      a.comentario ? el('div', { text: `“${a.comentario}”` }) : null)));
+}
+
 function tabela() {
   const q = st.busca.trim().toLowerCase();
   const lista = st.lista.filter((c) => (st.filtro === 'todos' || c.curso === st.filtro) &&
@@ -139,7 +162,7 @@ function tabela() {
       try { await chamar({ acao: 'liberar', id: c.id }); st.lista = st.lista.filter((x) => x.id !== c.id); tela(); } catch (e) { alert(e.message); }
     });
     tb.append(el('tr', {},
-      el('td', {}, el('b', { text: c.nome_certificado }), el('div', { class: 'mut', text: c.email })),
+      el('td', {}, el('b', { text: `${avDe(c.id) ? CARA[avDe(c.id).nota] + ' ' : ''}${c.nome_certificado}` }), el('div', { class: 'mut', text: c.email })),
       el('td', { class: 'hide-m', text: CURSO[c.curso] || c.curso }),
       el('td', { class: 'hide-m', text: c.data_certificado }),
       el('td', { class: 'hide-m mut', text: dataHora(c.emitido_em) }),
