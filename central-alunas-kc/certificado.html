@@ -196,7 +196,7 @@ function resultado(j) {
   if (j.status === 'aguardar') return telaAviso('Falta pouquinho! ✨', [
     'Seu certificado fica disponível 7 dias depois da sua inscrição. É o tempo certinho para você aproveitar as aulas com calma e colocar a mão na massa.',
     `A partir de ${String(j.libera_em).replace(':', 'h')}, ele vai estar aqui esperando por você. Passa rapidinho!`,
-    'Enquanto isso, que tal rever suas aulas favoritas e já começar a praticar? Estamos torcendo por você 💛',
+    'Enquanto isso, que tal rever suas aulas favoritas e já começar a praticar? Conte com o nosso melhor.',
   ], false);
   if (j.status === 'ja_emitido') return telaAviso('Você já emitiu seu certificado', [
     'Cada aluna pode emitir 1 certificado por curso.',
