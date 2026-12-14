@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Seu Kit de Vendas · Karine Cybelle</title>
+<title>Acelerador de Ouro · Karine Cybelle</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14110D">
 <link rel="icon" href="icon-192.png">
@@ -59,6 +59,7 @@ textarea{min-height:96px;resize:vertical}
 .serv-cab{display:grid;grid-template-columns:1fr 112px 92px 34px;gap:8px;font-size:12px;color:var(--mut);margin-bottom:6px}
 .link{background:none;border:0;color:var(--gold);font:inherit;font-weight:600;cursor:pointer;padding:6px 0}
 .caixa{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:18px;margin-bottom:18px}
+.priv{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink)}
 .caixa.ouro{border-color:rgba(212,175,106,.45);background:linear-gradient(180deg,rgba(212,175,106,.10),transparent),var(--card)}
 .lista{margin:0;padding-left:20px}
 .lista li{margin:6px 0}
@@ -94,7 +95,7 @@ textarea{min-height:96px;resize:vertical}
 <script>
 {
 // ====== CONFIGURAÇÃO ======
-const NOME_PRODUTO = 'Seu Kit de Vendas';            // troque aqui quando o upsell tiver nome
+const NOME_PRODUTO = 'Acelerador de Ouro';
 const PRAZO_DIAS = 7;
 const API = 'https://pqmqdelhadkacsiryfeh.supabase.co/functions/v1/briefing';
 const CHAVE = 'kc_briefing_v1';
@@ -233,6 +234,9 @@ function capa() {
         el('li', { text: 'De 3 a 10 fotos suas e do seu espaço' }),
         el('li', { text: 'A lista dos seus serviços com preço' }),
       )),
+    el('div', { class: 'caixa' },
+      el('div', { class: 'rot', text: 'Sua privacidade' }),
+      el('p', { class: 'priv', text: 'Suas respostas, sua logo e suas fotos são usadas só pela equipe da Karine Cybelle, e só para montar o seu Acelerador de Ouro. A gente não vende, não divulga e não passa esses dados para ninguém.' })),
     el('p', { class: 'aviso', text: 'Suas respostas ficam salvas neste aparelho enquanto você preenche.' }),
   );
 }
@@ -458,7 +462,7 @@ function revisao() {
   $('barra').style.width = '100%';
   $('avancar').textContent = 'Enviar minhas respostas';
   $('voltar').hidden = false;
-  tela.append(el('h2', { text: 'Confira antes de enviar' }), el('p', { class: 'sub', text: 'Se algo estiver errado, toque em "editar" na etapa.' }));
+  tela.append(el('h2', { text: 'Confira antes de enviar' }), el('p', { class: 'sub', text: 'Se algo estiver errado, toque em "editar" na etapa.' }), el('p', { class: 'dica', text: 'Ao enviar, suas respostas e fotos vão só para a equipe da Karine Cybelle, para montar o seu material.' }));
   PASSOS.forEach((p, n) => {
     if (p.id === 'filtro') return;
     const edit = el('button', { type: 'button', class: 'link', text: 'editar' });
