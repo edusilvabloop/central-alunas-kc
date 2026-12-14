@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14110D">
+<title>Kit de Ouro · Karine Cybelle</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="oferta.css">
+
+<!-- =====================================================================
+     AJUSTE AQUI: tempo de espera do botão
+     Coloque em quantos segundos do vídeo o botão e a oferta aparecem.
+     0 = aparece na hora. Ex.: 90 = aparece com 1min30 de vídeo.
+     ===================================================================== -->
+<script>
+  window.OFERTA = { DELAY_SEGUNDOS: 0 };
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="etapas">
+    <span class="ok">✓ Etapa 1</span>
+    <span class="ok">✓ Etapa 2</span>
+    <span class="agora">● Última etapa</span>
+  </div>
+
+  <div class="alerta">Espera! Uma última oportunidade antes de você ir.</div>
+
+  <h1>Prefere fazer do seu jeito? Leve o kit de vendas pré-pronto e deixe com a sua cara em minutos.</h1>
+
+  <!-- =====================================================================
+       COLE AQUI O CÓDIGO DA VSL (VTurb)
+       Apague o bloco "vsl-vazio" abaixo e cole o código de incorporação
+       da VTurb no lugar dele, dentro desta div.
+       ===================================================================== -->
+  <div class="vsl">
+    <div class="vsl-vazio">Espaço do vídeo.<br>Cole aqui o código da VSL da VTurb.</div>
+  </div>
+  <!-- FIM DA VSL -->
+
+  <!-- Tudo que tem class="esconder" só aparece depois do tempo de espera -->
+  <div class="esconder">
+
+    <!-- IMAGENS DO KIT (antes e depois): cole aqui quando tiver (fica escondido enquanto estiver vazio) -->
+    <div id="depoimentos"></div>
+
+    <h2>Já vem pronto. Você só troca o que é seu.</h2>
+    <div class="caixa">
+      <table class="tabela">
+        <tr><th>Já vem pronto</th><th>Você só troca</th></tr>
+        <tr><td>3 combos de serviços com preço</td><td>Preços, nome do espaço e cores</td></tr>
+        <tr><td>Cartão-presente virtual</td><td>Logo, cores e fonte</td></tr>
+        <tr><td>Cartão físico e caixa-presente</td><td>Logo e cores</td></tr>
+        <tr><td>Posts para divulgar</td><td>Cores, fonte e fotos</td></tr>
+        <tr><td>Mensagens de WhatsApp</td><td>Seu nome e o do seu espaço</td></tr>
+        <tr><td>Calendário de campanhas do ano</td><td>Nada, é só seguir</td></tr>
+        <tr><td>Aula "Seu kit pronto em 15 minutos"</td><td>Nada, é só assistir</td></tr>
+      </table>
+    </div>
+
+    <p class="centro"><span class="selo-linha">Acesso imediato no seu e-mail</span></p>
+
+    <div class="oferta" id="oferta">
+      <div class="preco-de">De R$ 580</div>
+      <div class="preco">R$ 197</div>
+      <div class="parc">ou em até 12x de R$ 20,37 · sem digitar o cartão de novo</div>
+
+      <!-- =================================================================
+           COLE AQUI O CÓDIGO DO BOTÃO DA KIWIFY (downsell de 1 clique)
+           Apague o botão provisório abaixo e cole o código que o
+           gerador de upsell da Kiwify deu para o Kit de Ouro.
+           ================================================================= -->
+      <a class="btn" href="https://pay.kiwify.com.br/AjVICeD">SIM, QUERO O MEU KIT DE OURO</a>
+      <!-- FIM DO BOTÃO DA KIWIFY -->
+
+      <a class="pix" href="https://pay.kiwify.com.br/AjVICeD">Paguei no PIX e quero parcelar no cartão</a>
+    </div>
+
+    <div class="caixa garantia" style="margin-top:26px">
+      <div class="selo">7<br><small style="font-size:10px">dias</small></div>
+      <div><b>Garantia de 7 dias</b><br><span style="color:var(--mut)">Se não gostar, devolvemos o seu dinheiro.</span></div>
+    </div>
+
+    <!-- Se o código da Kiwify já trouxer o link de recusar, apague este link -->
+    <p class="centro" style="margin-top:22px">
+      <a id="kiwify-upsell-cancel-trigger" href="#" style="color:var(--mut);font-size:14px">Não, obrigada. Quero ficar só com o curso.</a>
+    </p>
+
+  </div>
+
+  <div class="rod">Karine Cybelle · KC Cursos</div>
+</div>
+<script src="oferta.js"></script>
+</body>
+</html>
