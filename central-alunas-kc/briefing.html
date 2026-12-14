@@ -205,7 +205,7 @@ function render() {
   const p = PASSOS[st.passo];
   $('passo-n').textContent = `Etapa ${st.passo + 1} de ${total}`;
   $('barra').style.width = `${((st.passo + 1) / (total + 1)) * 100}%`;
-  $('avancar').textContent = st.passo === 1 ? 'Ver se meu kit está liberado' : 'Continuar';
+  $('avancar').textContent = 'Continuar';
   tela.append(el('h2', { text: p.titulo }), el('p', { class: 'sub', text: p.sub }));
   for (const c of p.campos) tela.append(campo(p, c));
   window.scrollTo({ top: 0 });
