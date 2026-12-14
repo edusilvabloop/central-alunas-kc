@@ -129,11 +129,11 @@ const PASSOS = [
     { k: 'email', t: 'email', rot: 'E-mail usado na compra', dica: 'Use o mesmo e-mail da compra, assim a gente localiza seu pedido.', req: 1 },
     { k: 'whatsapp', t: 'tel', rot: 'Seu WhatsApp com DDD', ph: '(88) 99999-9999', req: 1 },
   ]},
-  { id: 'filtro', titulo: 'Antes de tudo, 4 perguntas rápidas', sub: 'Elas mostram se o kit já vai funcionar para o seu momento. Responda com sinceridade.', grupo: 'f', campos: [
-    { k: 'atende_gold', t: 'um', rot: 'Você já atende clientes com o Banho Gold?', req: 1, op: [['sim', 'Sim, já atendo'], ['30dias', 'Vou começar nos próximos 30 dias'], ['nao', 'Ainda não e sem previsão']] },
-    { k: 'tem_espaco', t: 'um', rot: 'Você tem um espaço fixo para atender?', dica: 'Sala, spa, studio, home spa… vale o que for seu ou alugado.', req: 1, op: SIMNAO },
-    { k: 'tem_canais', t: 'um', rot: 'Você tem Instagram profissional e WhatsApp para atender clientes?', req: 1, op: SIMNAO },
-    { k: 'maior_preco', t: 'dinheiro', rot: 'Qual é o valor do seu serviço mais caro hoje?', dica: 'Só o número. Ex.: 180', req: 1 },
+  { id: 'filtro', titulo: 'Seu momento hoje', sub: 'Não existe resposta errada. Com isso a equipe adapta todo o material à sua realidade.', grupo: 'f', campos: [
+    { k: 'atende_gold', t: 'um', rot: 'Você já atende clientes com o Banho Gold?', req: 1, op: [['sim', 'Sim, já atendo'], ['30dias', 'Vou começar nos próximos 30 dias'], ['nao', 'Ainda não atendo']] },
+    { k: 'tem_espaco', t: 'um', rot: 'Onde você atende (ou vai atender)?', req: 1, op: [['sim', 'Em um espaço meu ou alugado (sala, spa, studio)'], ['casa', 'Na minha casa (home spa)'], ['domicilio', 'Na casa das clientes'], ['nao', 'Ainda não sei']] },
+    { k: 'tem_canais', t: 'um', rot: 'Você tem Instagram profissional e WhatsApp para atender clientes?', dica: 'Se ainda não tiver, a equipe te orienta.', req: 1, op: [['sim', 'Tenho os dois'], ['instagram', 'Só o Instagram'], ['whatsapp', 'Só o WhatsApp'], ['nao', 'Ainda não tenho']] },
+    { k: 'maior_preco', t: 'dinheiro', rot: 'Qual é o valor do seu serviço mais caro hoje?', dica: 'Só o número. Ex.: 180. Se ainda não atende, coloque quanto pretende cobrar.', req: 1 },
   ]},
   { id: 'marca', titulo: 'A sua marca', sub: 'Tudo que for criado vai sair com a sua cara: nome, logo e cores.', grupo: 'r', campos: [
     { k: 'nome_espaco', t: 'texto', rot: 'Nome do seu espaço', req: 1 },
@@ -145,7 +145,7 @@ const PASSOS = [
     { k: 'estilo', t: 'um', rot: 'Como você quer que a sua marca seja vista?', req: 1, op: [['luxo', 'Sofisticada / luxo'], ['natural', 'Acolhedora / natural'], ['clean', 'Moderna / clean'], ['divertida', 'Leve / divertida']] },
     { k: 'fotos', t: 'upload', tipo: 'foto', max: 10, rot: 'Fotos suas e do seu espaço', dica: 'De 3 a 10 fotos: você atendendo, a sala, a bandeja do Banho Gold, detalhes. Quanto mais bonitas, melhores os posts.', min: 3 },
   ]},
-  { id: 'servicos', titulo: 'Seus serviços e preços', sub: 'É com isso que a gente monta os 3 combos. Coloque o preço que você cobra hoje.', grupo: 'r', campos: [
+  { id: 'servicos', titulo: 'Seus serviços e preços', sub: 'É com isso que a gente monta os 3 combos. Coloque o preço que você cobra hoje (ou pretende cobrar).', grupo: 'r', campos: [
     { k: 'servicos', t: 'servicos', rot: 'Serviços que você oferece', dica: 'Nome, preço e duração em minutos. Inclua o Banho Gold.', req: 1 },
     { k: 'mais_vendido', t: 'texto', rot: 'Qual serviço você MAIS vende hoje?', req: 1 },
     { k: 'quer_vender', t: 'texto', rot: 'E qual você MAIS QUER vender?', req: 1 },
@@ -201,7 +201,7 @@ function render() {
   if (st.passo === -1) return capa();
   if (st.passo === 'revisao') return revisao();
   if (st.passo === 'fim') return fim();
-  if (st.passo === 'barrada') return barrada();
+  if (st.passo === 'barrada') return fim(); // envios antigos que eram barrados agora veem a tela de recebido
   const p = PASSOS[st.passo];
   $('passo-n').textContent = `Etapa ${st.passo + 1} de ${total}`;
   $('barra').style.width = `${((st.passo + 1) / (total + 1)) * 100}%`;
@@ -444,7 +444,7 @@ function validar(p) {
   return true;
 }
 
-const reprovaFiltro = () => st.f.atende_gold === 'nao' || st.f.tem_espaco === 'nao' || st.f.tem_canais === 'nao';
+const reprovaFiltro = () => false; // ninguém é barrado: as respostas só adaptam a entrega
 
 // ====== REVISÃO / ENVIO ======
 function textoResposta(c, v) {
@@ -489,7 +489,7 @@ async function enviar() {
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.erro || 'Falha na conexão');
-    st.enviado = true; st.passo = j.passou ? 'fim' : 'barrada';
+    st.enviado = true; st.passo = 'fim';
     guardar.limpar();
     render();
   } catch (e) {

@@ -177,7 +177,7 @@ function desenharTabela() {
 
 // ====== DETALHE ======
 const ROT = {
-  atende_gold: 'Atende Banho Gold', tem_espaco: 'Espaço fixo', tem_canais: 'Instagram + WhatsApp', maior_preco: 'Serviço mais caro', modo_combo: 'Modo dos combos',
+  atende_gold: 'Atende Banho Gold', tem_espaco: 'Onde atende', tem_canais: 'Instagram + WhatsApp', maior_preco: 'Serviço mais caro', modo_combo: 'Modo dos combos',
   nome_espaco: 'Nome do espaço', instagram: 'Instagram', cidade: 'Cidade', bairro: 'Bairro', cores: 'Cores', sem_cores: 'Sem cores (sugerir)', estilo: 'Estilo da marca',
   servicos: 'Serviços', mais_vendido: 'Mais vendido', quer_vender: 'Quer vender mais', clientes_dia: 'Clientes por dia', vende_produtos: 'Produtos que vende',
   idade_cliente: 'Idade da cliente', perfil_cliente: 'Perfil da cliente', motivos: 'Por que procura', objecao: 'Objeções',
@@ -186,7 +186,7 @@ const ROT = {
   dias_atende: 'Dias de atendimento', meses_fortes: 'Meses fortes', meses_fracos: 'Meses fracos', aniversario_espaco: 'Inauguração do espaço', datas_cidade: 'Datas da cidade', campanhas_feitas: 'Campanhas que funcionaram',
 };
 const GRUPOS = [
-  ['Filtro', ['atende_gold', 'tem_espaco', 'tem_canais', 'maior_preco', 'modo_combo'], 'f'],
+  ['Realidade da aluna', ['atende_gold', 'tem_espaco', 'tem_canais', 'maior_preco', 'modo_combo'], 'f'],
   ['Marca', ['nome_espaco', 'instagram', 'cidade', 'bairro', 'estilo', 'cores', 'sem_cores']],
   ['Serviços', ['servicos', 'mais_vendido', 'quer_vender', 'clientes_dia', 'vende_produtos']],
   ['Cliente', ['idade_cliente', 'perfil_cliente', 'motivos', 'objecao']],
@@ -200,6 +200,12 @@ function fmt(k, v) {
   if (k === 'maior_preco') return `R$ ${v}`;
   if (typeof v === 'boolean') return v ? 'Sim' : 'Não';
   if (Array.isArray(v)) return v.join(', ');
+  const OPC = {
+    atende_gold: { sim: 'Sim, já atende', '30dias': 'Começa em até 30 dias', nao: 'Ainda não atende' },
+    tem_espaco: { sim: 'Espaço próprio ou alugado', casa: 'Em casa (home spa)', domicilio: 'Na casa das clientes', nao: 'Ainda não sabe' },
+    tem_canais: { sim: 'Tem os dois', instagram: 'Só Instagram', whatsapp: 'Só WhatsApp', nao: 'Ainda não tem' },
+  };
+  if (OPC[k] && OPC[k][v]) return OPC[k][v];
   if (v === 'sim') return 'Sim'; if (v === 'nao') return 'Não';
   return String(v);
 }
