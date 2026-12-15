@@ -44,3 +44,5 @@ h2{font:600 28px/1.15 "Cormorant Garamond",Georgia,serif;margin:34px 0 12px;text
 #depoimentos:empty{display:none}
 .preco small{font:600 20px Inter;color:var(--gold)}
 .parc-x{color:var(--mut);font-size:14px;margin-top:4px}
+/* Texto "Selecione o número de parcelas" da Kiwify legível no fundo escuro */
+[id^="kiwify-upsell-"] label,[id^="kiwify-upsell-"] > div:first-child > :first-child:not(select){color:var(--mut)!important}
