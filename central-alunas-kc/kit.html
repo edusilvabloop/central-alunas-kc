@@ -76,7 +76,10 @@
            Apague o botão provisório abaixo e cole o código que o
            gerador de upsell da Kiwify deu para o Kit de Ouro.
            ================================================================= -->
-      <a class="btn" href="https://pay.kiwify.com.br/AjVICeD">SIM, QUERO O MEU KIT DE OURO</a>
+      <div id="kiwify-upsell-AjVICeD" data-upsell-url="" data-downsell-url="" style="--kiwify-upsell-accept-bg:#ffb442;--kiwify-upsell-accept-color:#000000">
+                <button id="kiwify-upsell-trigger-AjVICeD">Sim, eu aceito o KIT COMPLETO</button>
+                <div id="kiwify-upsell-cancel-trigger-AjVICeD">Não, eu gostaria de recusar o kit</div>
+              </div><script src="https://snippets.kiwify.com/upsell-v2/upsell.min.js"></script>
       <!-- FIM DO BOTÃO DA KIWIFY -->
 
       <a class="pix" href="https://pay.kiwify.com.br/AjVICeD">Paguei no PIX e quero parcelar no cartão</a>
@@ -87,10 +90,6 @@
       <div><b>Garantia de 7 dias</b><br><span style="color:var(--mut)">Se não gostar, devolvemos o seu dinheiro.</span></div>
     </div>
 
-    <!-- Se o código da Kiwify já trouxer o link de recusar, apague este link -->
-    <p class="centro" style="margin-top:22px">
-      <a id="kiwify-upsell-cancel-trigger" href="#" style="color:var(--mut);font-size:14px">Não, obrigada. Quero ficar só com o curso.</a>
-    </p>
 
   </div>
 
