@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#14110D">
-<title>Obrigada! · Karine Cybelle</title>
+<title>Acesso liberado · KC Academy</title>
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,26 +34,25 @@
 <body>
 <div class="wrap">
 
-  <div class="marca"><img src="icon-192.png" alt="">Karine Cybelle</div>
+  <div class="marca"><img src="icon-192.png" alt="">KC ACADEMY</div>
 
   <div class="etapas">
-    <span class="ok">✓ Compra</span>
-    <span class="ok">✓ Ofertas</span>
-    <span class="agora">● Acesso liberado</span>
+    <span class="ok">✓ Inscrição</span>
+    <span class="ok" id="produto">✓ Acelerador de Ouro</span>
+    <span class="agora">● Acesso Liberado</span>
   </div>
 
   <div class="topo">
     <div class="traco"></div>
-    <h1>Recebemos o seu pedido.</h1>
+    <h1>Parabéns e seja bem-vinda.</h1>
   </div>
 
   <div class="carta">
-    <h3>Que bom ter você com a gente.</h3>
-    <p>Obrigada por confiar no nosso trabalho. Se surgir qualquer dúvida sobre o seu pedido, é só chamar a nossa equipe. Vai ser um prazer ajudar.</p>
-    <p class="ass">Com carinho,<br>equipe Karine Cybelle</p>
+    <p>Obrigada por confiar em nosso trabalho. Se surgir qualquer dúvida sobre a sua inscrição, é só chamar a nossa equipe. Estamos aqui para caminhar ao seu lado.</p>
+    <p class="ass">Com carinho,<br>Karine Cybelle</p>
   </div>
 
-  <p class="email">Para acessar seu pedido, use o mesmo e-mail que informou na compra.</p>
+  <p class="email">Pra acessar sua inscrição, use o mesmo e-mail que informou no cadastro.</p>
 
   <!-- Botão principal: área de inscrições da Kiwify -->
   <a class="btn" href="https://dashboard.kiwify.com.br/courses">CONSULTAR MINHA INSCRIÇÃO <span class="seta">→</span></a>
@@ -63,7 +62,7 @@
       <div class="ic">✉</div>
       <div>
         <b>Onde encontro o meu acesso?</b>
-        <p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail. Confira também as pastas Spam e Promoções.</p>
+        <p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail cadastrado. Confira também as pastas Spam e Promoções.</p>
       </div>
     </div>
     <div class="duvida">
@@ -81,7 +80,13 @@
     Falar com a equipe Karine Cybelle
   </a>
 
-  <div class="rod">Karine Cybelle · KC Cursos</div>
+  <div class="rod">Karine Cybelle · KC Academy</div>
 </div>
+<script>
+  // Nome do produto na barra de etapas: ?p=kit mostra Kit de Ouro; sem nada, Acelerador de Ouro.
+  if (/[?&]p=kit/i.test(location.search)) {
+    document.getElementById('produto').textContent = '✓ Kit de Ouro';
+  }
+</script>
 </body>
 </html>
